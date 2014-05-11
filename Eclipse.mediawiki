@@ -1,0 +1,16 @@
+#summary How to build MADNESS inside Eclipse
+
+Ensure you have the Subclipse tool installed (good instructions are [http://www-128.ibm.com/developerworks/opensource/library/os-ecl-subversion/ here]).
+
+Inside Eclipse:
+  * Open the "Subversion repository exploring" perspective (Window, Open Perspective, Other ...).  
+  * Add the MADNESS repository (right-click in the "SVN Repository" frame and select New, Repository Location ..., and use the info in the Subversion page).
+  * Checkout the code as a C++, standard make project (right-click on the repository and select Checkout ...)
+  * Eclipse will attempt and fail to make MADNESS
+
+Configure (but don't build) MADNESS as usual from the command line (the source will be in your Eclipse workspace directory).
+
+Inside Eclipse:
+  * Open the C++ perspective and select the MADNESS project
+  * Building the project should now work (Project, Build Project, click on the console tab in the bottom pane to see the output)
+  * Add make targets associated with each directory as you desire

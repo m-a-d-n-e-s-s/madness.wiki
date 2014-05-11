@@ -1,0 +1,77 @@
+#summary Compiling with external libraries
+
+= Introduction =
+Including external libraries can be difficult. Let's examine the process in order of increasing complexity. 
+
+The following C++ code
+{{{
+//myFile.cc
+#include <iostream> 
+#include <myLib>
+#include "myFile.h"
+}}}
+tells the compiler to load  <tt>myFile.h</tt> from the current directory and <tt>iostream.h</tt> and <tt>myLib.h</tt> from the default locations:
+ * <tt>/usr/include</tt> for system header files 
+ * <tt>/usr/local/include</tt> for user installed header files
+
+= Command Line =
+For non-standard libraries, the <tt>-l</tt> flag commands the compiler to look for <tt>libmyLib.`*`</tt> in the default library locations.
+<code>g++ myFile.cc -lmyLib</code>
+
+To use libraries stored elsewhere (e.g. experimenting with new libraries or not having root access), one may include the complete path during compilation.
+<code>g++ myFile.cc /home/me/libmyLib.a </code>
+
+alternatively one can extend the header and library search path:
+<code>g++ -I/home/me/install/include -L/home/me/install/lib myFile.cc -lmyLib </code>
+
+where <tt>-I</tt> denotes the include file directory and <tt>-L</tt> denotes the library's directory.
+
+= Autotools =
+Makefiles are a great way to hide the repetitious details and tedious dependencies of the compilation process. Similarly, GNU Autotools masks the minutia of locating libraries on new systems.  
+
+The best way to include external libraries in MADNESS (within the Autotools framework) is to pass their location to the configure script via specific Makefile variables. Consequently, <tt>configure</tt> will include their path with the default library location. 
+<code>./configure CPPFLAGS=-I/home/me/install/include LDFLAGS=-L/home/me/install/lib LIBS=-lmyLib</code>
+
+Provided the [SoftwareEnvironment] and [AutoMakeFiles Makefile.am] are set up correctly, compilation is as easy as
+
+<code>make</code>
+
+= Errors =
+<code>myFile.cc:3: myLib.h: No such file or directory</code>
+The problem: The compiler can't find the header file with the function definitions. 
+
+The command line solution: include <tt>-I/home/me/install/include</tt> during compilation.
+
+The Autotools fix: <tt>./configure CPPFLAGS=-I/home/me/install/include</tt>.
+
+ <br>
+<code>/usr/bin/ld: cannot find -lmyLib</code>
+The library is missing from the link path.
+
+The command line solution: include <tt>-L/path/me/install/lib/myLib</tt> during compilation.
+
+The Autotools fix: <tt>./configure LDFLAGS=-L/path/me/install/lib/myLib</tt>.
+
+ <br>
+<code>/home/me/install/lib/libmpfr.a(add1.o): In function `mpfr_add1':
+add1.c:(.text+0x14a): undefined reference to `__gmpn_rshift'</code>
+
+The problem: <tt>__gmpn_rshift</tt> isn't found in the available libraries.
+
+The command line solution: Ensure that <tt>-lmyLib</tt> is included in the compiler options.
+
+The Autotools fix: <tt>./configure LIBS=-lmyLib</tt>.
+
+One possibility is that the order of the libraries needs to be changed.
+Libraries are loaded from left to right. If a libraries depend on one another, then the order is important.
+<code>./configure CPPFLAGS=-I/home/me/install/include LDFLAGS=-L/path/me/install/lib/myLib LIBS="-lparent -lchild"</code> 
+
+
+
+
+= References =
+A beautifully succinct yet comprehensive introduction to the GNU C Compiler:
+ http://www.network-theory.co.uk/docs/gccintro/
+
+A tutorial for GNU Autotools:
+ http://www.lrde.epita.fr/~adl/autotools.html

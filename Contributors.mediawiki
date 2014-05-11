@@ -1,0 +1,41 @@
+#summary Contributors, developers and participants
+
+If you have or are currently actively participating in the project, 
+please add your name here (in correct alphabetic position).  
+You don't need to have contributed actual
+code.  Discussion, ideas, documentation, testing, web content, 
+fixing problems, etc., are all important.
+
+  * Benjamin Bales (UT)
+  * Ariana Beste (UT/ORNL)
+  * Gregory Beylkin (UC Boulder)
+  * George Fann (ORNL)
+  * Diego Galindo (ORNL)
+  * Zhenting Gan (formerly ORNL)
+  * Jacob Fosso Tande (UT)
+  * Jeff Hammond (ANL)
+  * Robert Harrison (UT/ORNL)
+  * Rebecca Hartman-Baker (ORNL)
+  * Judith Hill (ORNL) 
+  * Takahiro Ii (Toyohashi University of Technology)
+  * Jun Jia (ORNL) 
+  * Calvin Justus (VTech)
+  * Tetsuya Kato (Toyohashi University of Technology)
+  * Predrag Krstic (ORNL)
+  * Martin Mohlenkamp (U Ohio)
+  * Lucas Monzon (UC Boulder)
+  * Fernando Perez (UCB)
+  * Junchen Pei (UT-ORNL)
+  * Matt Reuter (NWU)
+  * Nichols A. Romero (ANL)
+  * Hideo Sekino (Toyohashi University of Technology)
+  * Paul Sutter (UIUC)
+  * Shinichiro Sugiki (formerly ORNL)
+  * Scott Thornton (UT)
+  * Edward Valeev (VTech) 
+  * Álvaro Vázquez-Mayagoitia (UT)
+  * Nicholas Vence (UT)
+  * Rick Weber (UT)
+  * Takeshi Yanai (IMS, Japan) 
+  * Benjamin Mintz (ORNL) 
+  
