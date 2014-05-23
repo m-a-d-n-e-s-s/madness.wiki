@@ -1,0 +1,31 @@
+= Getting an interactive partition =
+
+<code>qsub -I -q debug -A account -lsize=N,walltime=00:59:00</code>
+* Replace `account` with the account number
+* Replace `N` with the number of sockets under catamount or the number of cores under CNL.
+* Replace wall time as required (1 hour max for interactive at NCCS)
+
+= Running under catamount =
+
+Before building do the following
+* <code>module load gmalloc</code> - much faster than the native malloc
+* <code>module swap PrgEnv-pgi PrgEnv-gnu</code> - the GNU compiler 4.2 and later is faster 
+** The PGI compiler does work if you wish to use it.
+
+To run use <code>yod -sz N</code>
+* Replace <code>N</code> with the number of cores
+
+= Running under compute node Linux (CNL) =
+
+Before building do the following
+* <code>module swap PrgEnv-pgi PrgEnv-gnu</code> - the GNU compiler 4.2 and later is faster 
+** The PGI compiler does work if you wish to use it.
+
+In your job script or interactive session do the following to improve
+the performance of malloc
+* <code>setenv MALLOC_MMAP_MAX_ 0</code>
+* <code>setenv MALLOC_TRIM_THRESHOLD_ -1</code>
+
+To run use <code>aprun -n N</code>
+* Replace `N` with the number of cores
+* At NCCS CNL can only access files from Lustre 
