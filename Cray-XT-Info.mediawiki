@@ -27,5 +27,5 @@ the performance of malloc
 * <code>setenv MALLOC_TRIM_THRESHOLD_ -1</code>
 
 To run use <code>aprun -n N</code>
-* Replace `N` with the number of cores
+* Replace <code>N</code> with the number of cores
 * At NCCS CNL can only access files from Lustre 
