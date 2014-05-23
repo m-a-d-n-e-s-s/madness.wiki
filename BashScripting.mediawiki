@@ -1,5 +1,5 @@
 #summary Useful links for bash scripting.
 
 = Links =
-  * http://www.cactus.org/~dak/shellscript.html
-  * http://www.tldp.org/LDP/abs/html
+* http://www.cactus.org/~dak/shellscript.html
+* http://www.tldp.org/LDP/abs/html
