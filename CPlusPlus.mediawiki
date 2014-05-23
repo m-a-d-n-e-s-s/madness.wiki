@@ -1,9 +1,0 @@
-#summary C++ links and info
-
-= Useful links =
-
-* [http://www.learncpp.com/ learncpp.com]
-* [http://cplusplus.com/ cplusplus.com]
-* [http://www.cppreference.com/wiki cppreference.com]
-* A concise guide to intermediate [http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml C++] design from Google 
-* [http://www.amazon.com/Professional-C-Marc-Gregoire/dp/0470932449/ Professional C++]
