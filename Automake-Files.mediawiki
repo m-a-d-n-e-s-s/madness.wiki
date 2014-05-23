@@ -2,12 +2,12 @@
 
 = The Barebones =
 Once you've downloaded all the necessary prerequisites, these shell commands will build MADNESS.
-{{{
+<source>
 cd trunk/
 autoreconf
 ./configure #check trunk/INSTALL for the appropriate arguments for LIBS=
 make
-}}}
+</source>
 
 = Introduction =
 
@@ -30,14 +30,14 @@ The generated Makefiles are truly horrific. Don't try to edit them - even if you
 Modifications to the Makefile.am will be detected by make which will automatically cause the Makefile.in and Makefile to be regenerated.  Thus you can easily add new source files and targets to the Makefile.am without manually re-running autoreconf and configure.  
 
 You can override the configured compiler options on the command line.  E.g.,
-{{{
+<source>
 make CXXFLAGS="-g -O0" 
-}}}
+</source>
 
 = Inside Makefile.am =
 
 This is best illustrated with a real example.  Here is src/lib/world/Makefile.am
-{{{
+<source>
 include $(top_srcdir)/config/MakeGlobal.am
 
 bin_PROGRAMS = world testhash
@@ -55,25 +55,25 @@ libMADworld_a_SOURCES = worldstuff.cc redirectio.cc archive_type_names.cc debug.
                      bufar.h    nodefaults.h  typestuff.h  worlddep.h      worldhash.h  worldref.h      worldtypes.h \
                      dqueue.h   parar.h       vecar.h      worldexc.h      worldmem.h   worldser.h
 
-}}}
+</source>
 
-This automakefile will build two programs (world and testhash) and one library (libMADworld.a).  In the first line we include MADNESS's global automakefile that does little more than define a few variables for your convenience (more of these later).  The variable {{{bin_PROGRAM}}} defines the programs to be built.  If you don't have any don't define it.  Similarly, {{{lib_LIBRARIES}}} defines the libraries to be built.  For each program or library we must list _all_ of the source files (including headers) in the corresponding {{{item_SOURCES}}} (where you replace item with the name of the program or library, replacing {{{.a}}} with {{{_a}}}).  For clarity, MADNESS adopts the convention that {{{SOURCES}}} should first list the actual source files and then the header files.
+This automakefile will build two programs (world and testhash) and one library (libMADworld.a).  In the first line we include MADNESS's global automakefile that does little more than define a few variables for your convenience (more of these later).  The variable <code>bin_PROGRAM</code> defines the programs to be built.  If you don't have any don't define it.  Similarly, <code>lib_LIBRARIES</code> defines the libraries to be built.  For each program or library we must list _all_ of the source files (including headers) in the corresponding <code>item_SOURCES</code> (where you replace item with the name of the program or library, replacing <code>.a</code> with <code>_a</code>).  For clarity, MADNESS adopts the convention that <code>SOURCES</code> should first list the actual source files and then the header files.
 
-Additional libraries required to link items should be listed on {{{item_LDADD}}}.  If all programs in a directory require the same additional options or libraries, they can be listed in the variable {{{LDADD}}}.
+Additional libraries required to link items should be listed on <code>item_LDADD</code>.  If all programs in a directory require the same additional options or libraries, they can be listed in the variable <code>LDADD</code>.
 
-= {{{MakeGlobal.am}}} =
+= MakeGlobal.am =
 
-Presently this files just defines variables pointing to the directories containing the standard MADNESS libraries (e.g., {{{LIBWORLDDIR}}}), variables pointing to the actual libraries (e.g., {{{LIBWORLD}}}), and for the convenience of most applications it  also defines {{{MRALIBS}}} to contain the libraries necessary to link most applications.
+Presently this files just defines variables pointing to the directories containing the standard MADNESS libraries (e.g., <code>LIBWORLDDIR</code>), variables pointing to the actual libraries (e.g., <code>LIBWORLD</code>), and for the convenience of most applications it  also defines <code>MRALIBS</code> to contain the libraries necessary to link most applications.
 
 = Standard Makefile.am for applications =
 
 Here is the Makefile.am from the TDSE (time-dependent Schroedinger equation) directory.  Your Makefile.am should probably be no more complicated.
-{{{
+<source>
 include $(top_srcdir)/config/MakeGlobal.am
 bin_PROGRAMS = tdse
 tdse_SOURCES = tdse.cc
 tdse_LDADD = $(MRALIBS)
-}}}
+</source>
 
 = Autotools Structure =
 For more information consult http://en.wikipedia.org/wiki/Autoconf
