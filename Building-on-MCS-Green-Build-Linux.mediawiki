@@ -3,25 +3,25 @@
 = Environment =
 Add the Intel compiler to your $USER/.soft environment
 
-{{{
+<source>
 +intel
 +totalview-8.10.0-1
 @default
-}}}
+</source>
 
 Additionally, add the Intel XE Composer 2013 to your environment. $USER/.cshrc
-{{{
+<source>
 if ( $?prompt ) then
 #intel inspector
 source /soft/com/packages/intel/13/update3/inspector_xe_2013/inspxe-vars.csh
-}}}
+</source>
 
 = MPICH =
 The version of MPI that is default on the Ubuntu Linux distribution appears to work with MADNESS. The instructions below are for those who wish to compile a newer version of MPICH2 with debugging flags.
 
 Download MPICH2 1.5, and compile with Intel or GNU compiler
 
-{{{
+<source>
 #./configure CC=icc CXX=icpc F77=ifort FC=ifort \
 ./configure CC=gcc CXX=g++ F77=gfortran FC=gfortran \
     --prefix=/sandbox/naromero/mpich2-1.5-gcc \
@@ -35,32 +35,32 @@ Download MPICH2 1.5, and compile with Intel or GNU compiler
     --with-pm=hydra \
     --enable-smpcoll 
 make -j 6
-}}}
+</source>
 
 = MADNESS source =
 You will need to download the source from the SVN repository, and generate the configure script input files. You will need to have Subversion, Autoconf, Automake, and Libtool installed for this step.
 
 ==== Checkout Source ====
-{{{
+<source>
 $ svn checkout http://m-a-d-n-e-s-s.googlecode.com/svn/trunk/ madness
-}}}
+</source>
 or, if you have write access to the repository
-{{{
+<source>
 $ svn checkout https://m-a-d-n-e-s-s.googlecode.com/svn/trunk/ madness --username username@gmail.com
-}}}
+</source>
 
 ==== Generate Configure Scripts ====
-{{{
+<source>
 $ cd madness
 $ aclocal -I./config
 $ autoconf
 $ autoheader
 $ automake --add-missing
-}}}
+</source>
 
 = MADNESS with GCC 4.6.3 =
 Here is an example build script that works:
-{{{
+<source>
 #!/bin/bash -x
 export LANG=C
 
@@ -84,13 +84,13 @@ export F77=mpif77
    --enable-optimal=no  \
    --enable-optimization=no \
    --with-fortran-int32 \
-}}}
+</source>
 
 All regression tests are currently passing.
 
 = MADNESS with Intel 13.0.1 =
 Here is an example build script that works:
-{{{
+<source>
 #!/bin/bash -x
 
 export LANG=C
@@ -119,30 +119,30 @@ export F77=mpif77
    --enable-warning=Intel \
    --with-fortran-int32 \
    --with-google-test=/sandbox/naromero/gtest-1.6.0-ICC13.0.1
-}}}
+</source>
 
 All tests are passing, but you need the latest version of the compiler.
-{{{
+<source>
 naromero-desktop:~> icc -V
 Intel(R) C Intel(R) 64 Compiler XE for applications running on Intel(R) 64, Version 13.1.1.163 Build 20130313
 Copyright (C) 1985-2013 Intel Corporation.  All rights reserved.
-}}}
+</source>
 
 == Elemental Toolchain with MKL support ==
 
 Tested with Intel 13 compiler, will probably work with GCC as well.
 
-{{{
+<source>
 set(CMAKE_SYSTEM_NAME MCSGreenBuildLinux-static)
 
 set(MKLROOT "/soft/com/packages/intel/13/update3/mkl")
 
-# The serial compilers                                                                              
+&#35; The serial compilers                                                                              
 set(CMAKE_C_COMPILER        mpicc)
 set(CMAKE_CXX_COMPILER      mpicxx)
-# set(CMAKE_Fortran_COMPILER  mpif77)                                                               
+&#35; set(CMAKE_Fortran_COMPILER  mpif77)                                                               
 
-# The MPI wrappers for the C and C++ compilers                                                      
+&#35; The MPI wrappers for the C and C++ compilers                                                      
 set(MPI_C_COMPILER   mpicc)
 set(MPI_CXX_COMPILER mpicxx)
 
@@ -151,20 +151,20 @@ set(CXX_FLAGS_PURERELEASE "-g -O2")
 set(CXX_FLAGS_HYBRIDDEBUG "-g")
 set(CXX_FLAGS_HYBRIDRELEASE "-g -O2")
 
-# set(CMAKE_THREAD_LIBS_INIT "-fopenmp")                                                            
-# set(OpenMP_CXX_FLAGS "-fopenmp")                                                                  
+&#35; set(CMAKE_THREAD_LIBS_INIT "-fopenmp")                                                            
+&#35; set(OpenMP_CXX_FLAGS "-fopenmp")                                                                  
 
-##############################################################                                      
-# adjust the default behaviour of the FIND_XXX() commands:                                          
-# search headers and libraries in the target environment, search                                    
-# programs in the host environment                                                                  
+&#35;#############################################################                                      
+&#35; adjust the default behaviour of the FIND_XXX() commands:                                          
+&#35; search headers and libraries in the target environment, search                                    
+&#35; programs in the host environment                                                                  
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
-##############################################################                                      
+&#35;#############################################################                                      
 
 set(MATH_LIBS "-Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/\
 libmkl_sequential.a ${MKLROOT}/lib/intel64/libmkl_core.a -Wl,--end-group -lm")
 set(IFCORE_LIB "/soft/com/packages/intel/13/update3/lib/intel64/libifcore.a")
-}}}
+</source>
