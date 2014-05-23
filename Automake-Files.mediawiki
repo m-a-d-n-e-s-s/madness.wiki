@@ -1,5 +1,3 @@
-#summary How to write and use an automakefile in MADNESS
-
 = The Barebones =
 Once you've downloaded all the necessary prerequisites, these shell commands will build MADNESS.
 <source>
