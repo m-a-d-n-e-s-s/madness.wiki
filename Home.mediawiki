@@ -1,1 +1,26 @@
 See the list of Wiki pages on the right hand side.
+
+= Building MADNESS =
+
+* [[Build on OS X]]
+* [[Building on MCS Green Build Linux]]
+
+= Running MADNESS =
+
+* [[MADNESS environment variables]]
+* [[Cray XT Info]]
+
+= Developing MADNESS =
+
+* [[Coding Conventions]]
+* [[Debugging Strategies]]
+* [[Automake Files|How to write and use an automakefile in MADNESS]]
+* [[Contributors|Contributors, developers and participants]]
+
+'''Useful links'''
+
+* [http://www.learncpp.com/ learncpp.com]
+* [http://cplusplus.com/ cplusplus.com]
+* [http://www.cppreference.com/wiki cppreference.com]
+* A concise guide to intermediate [http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml C++] design from Google 
+* [http://www.amazon.com/Professional-C-Marc-Gregoire/dp/0470932449/ Professional C++]
