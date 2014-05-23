@@ -1,36 +1,36 @@
-#summary How to build Madness on a Mac
+Madness on a Mac
 Build MADNESS on Mac OS X
 
 = Software =
 
-=== Required ===
-  * Apple Xcode 3.2 or later
-  * MPI-2
-  * BLAS and LAPACK (vecLib included with OS X), or Eigen 3
-  * GNU Autotools
-    * autoconf 2.59 or later
-    * automake 1.11 or later
-  * Subversion
+== Required ==
+* Apple Xcode 3.2 or later
+* MPI-2
+* BLAS and LAPACK (vecLib included with OS X), or Eigen 3
+* GNU Autotools
+** autoconf 2.59 or later
+** automake 1.11 or later
+* Subversion
 
-=== Recommended ===
-  * MacPorts
+== Recommended ==
+* MacPorts
 
-=== Optional ===
-  * Gperftools (formally Google Perftools)
-  * Google Test
-  * Doxygen
+== Optional ==
+* Gperftools (formally Google Perftools)
+* Google Test
+* Doxygen
 
 If you have all of the above software installed, you can skip ahead to the “MADNESS installation” section.
 
 = Installing Xcode =
-=== Lion and later ===
-  # Open Mac App Store
-  # Search for and “Buy” Xcode (it is free). Xcode will automatically start downloading and install itself.
-  # Open Xcode
-  # Go to Xcode->Preferences...
-  # Select the Downloads and then the components tab
-  # Click “Install” next to “Command Line Tools”
-  # Check the “Check for and install updates automatically” box
+== Lion and later ==
+# Open Mac App Store
+# Search for and “Buy” Xcode (it is free). Xcode will automatically start downloading and install itself.
+# Open Xcode
+# Go to Xcode->Preferences...
+# Select the Downloads and then the components tab
+# Click “Install” next to “Command Line Tools”
+# Check the “Check for and install updates automatically” box
 
 Note: Command-line tools are automatically installed with Xcode 4.2.x and earlier.
 
@@ -38,28 +38,28 @@ Note: Command-line tools are automatically installed with Xcode 4.2.x and earlie
 If you do not want to install Xcode, you may install just Apple's Command-Line Tools package (the same package you would install in Xcode 4.3.x). You can download it from the [http://developer.apple.com Apple Developer website]. The only disadvantage to this method is you must update this software manually.
 
 === Snow Leopard and earlier ===
-  # Download Xcode 3.2.6 for Snow Leopard or 3.1.4 for Leopard from [http://developer.apple.com Apple’s Developer website]. You will need to log in with your Apple ID.
-  # Open the .dmg file
-  # Double click install package
-  # Follow the prompts
+# Download Xcode 3.2.6 for Snow Leopard or 3.1.4 for Leopard from [http://developer.apple.com Apple’s Developer website]. You will need to log in with your Apple ID.
+# Open the .dmg file
+# Double click install package
+# Follow the prompts
 
 == Environment Variables==
 Add the following lines to .profile in your home directory using vi.
-{{{
-$ vi ~/.profile
-}}}
-  * Xcode 4.1 for Lion, and later
-{{{
+<source>
+  $ vi ~/.profile
+</source>
+* Xcode 4.1 for Lion, and later
+<source>
 export MACOSX_DEPLOYMENT_TARGET=10.7
 export CC=/usr/bin/clang
 export CXX=/usr/bin/clang++
-}}}
-  * Xcode 3.x, 4.0, and 4.1 for Snow Leopard
-{{{
+</source>
+* Xcode 3.x, 4.0, and 4.1 for Snow Leopard
+<source>
 export MACOSX_DEPLOYMENT_TARGET=10.6
 export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2
-}}}
+</source>
 
 Note: You will need to restart terminal for the change to take effect.
 
@@ -71,8 +71,8 @@ Note: Older versions of Xcode included OpenMPI, but it does not work correctly w
 Note: In the following instructions you may need to modify the paths and file names to reference the latest version.
 
 == MPICH2 ==
-===Download and extract source files===
-{{{
+=== Download and extract source files ===
+<source>
 $ cd /tmp
 $ mkdir mpich2
 $ cd mpich2
@@ -80,16 +80,16 @@ $ mkdir build
 $ curl -C - -O http://www.mcs.anl.gov/research/projects/mpich2/downloads/tarballs/1.4.1p1/mpich2-1.4.1p1.tar.gz
 $ tar -xf ./mpich2-1.4.1p1.tar.gz
 $ cd build
-}}}
+</source>
 
 === Set environment variables ===
-{{{
+<source>
 unset F90
 unset F90FLAGS
-}}}
+</source>
 
 === Configure and Build ===
-{{{
+<source>
 $ ../mpich2-1.4.1p1/configure \
 --prefix=/opt/mpich2 \
 --with-thread-package=posix \
@@ -106,21 +106,21 @@ $ ../mpich2-1.4.1p1/configure \
 --enable-base-cache
 $ make -j
 $ sudo make install
-}}}
+</source>
 === Update your shell initialization script ===
 Add the following lines to your ~/.profile
-{{{
+<source>
 export PATH="$PATH:/opt/mpich2/bin"
 export MANPATH="$MANPATH:/opt/mpich2/share/man"
 export MPICC=/opt/mpich2/bin/mpicc
 export MPICXX=/opt/mpich2/bin/mpicxx
 export MPICH_CC="$CC"
 export MPICH_CXX="$CXX"
-}}}
+</source>
 
 == OpenMPI ==
 === Download and extract source ===
-{{{
+<source>
 $ cd /tmp
 $ mkdir openmpi
 $ cd openmpi
@@ -128,9 +128,9 @@ $ mkdir build
 $ curl -C - -O http://www.open-mpi.org/software/ompi/v1.5/downloads/openmpi-1.5.5.tar.bz2
 $ tar -xf ./openmpi-1.5.5.tar.bz2
 $ cd build
-}}}
+</source>
 === Configure and Build ===
-{{{
+<source>
 $ ../openmpi-1.5.5/configure \
 --prefix=/opt/openmpi \
 --enable-silent-rules \
@@ -139,35 +139,35 @@ $ ../openmpi-1.5.5/configure \
 --disable-mpi-f90
 $ make -j
 $ sudo make install
-}}}
+</source>
 === Update your shell initialization script ===
 Add the following lines to your ~/.profile file:
-{{{
+<source>
 export PATH="$PATH:/opt/openmpi/bin"
 export MANPATH="$MANPATH:/opt/openmpi/share/man"
 export MPICC=/opt/openmpi/bin/mpicc
 export MPICXX=/opt/openmpi/bin/mpicxx
 export OMPI_CC="$CC"
 export OMPI_CXX="$CXX"
-}}}
+</source>
 
-=MacPorts=
+= MacPorts =
 MacPorts is a command-line tool that automates the process of downloading, configuring, installing, and updating open-source software in OS X. Most of the software required by MADNESS is available through MacPorts. To install MacPorts:
-  # Download the install package from: http://www.macports.org/
-  # Open the downloaded .dmg file.
-  # Double click the install package
-  # Follow the prompts
-  # Once MacPorts is installed, in terminal run:
-{{{
+# Download the install package from: http://www.macports.org/
+# Open the downloaded .dmg file.
+# Double click the install package
+# Follow the prompts
+# Once MacPorts is installed, in terminal run:
+<source>
 $ sudo port selfupdate
-}}}
+</source>
 
 Note: If you are behind a firewall or proxy and having trouble syncing portfiles, you can use the alternate download method described here https://trac.macports.org/wiki/howto/PortTreeTarball.
 
 You can install the remaining software need by MADNESS with MacPorts.
-{{{
+<source>
 $ sudo port install autoconf automake libtool google-test subversion eigen3 doxygen
-}}}
+</source>
 *Note:* Older versions of Xcode included autoconf and automake, but they are very old and do not work correctly with MADNESS. <br>
 *Note:* Gperftools 2.0 does not work correctly on OS X. If you want/need Google Perftools, 1.7 is partially functional. You will need to build it from source. Unless you intend to use the it for profiling purposes, you should not install or use Google Perftools.
 
@@ -175,7 +175,7 @@ $ sudo port install autoconf automake libtool google-test subversion eigen3 doxy
 
 == Download ==
 In Terminal:
-{{{
+<source>
 $ mkdir madness
 $ cd madness
 $ svn  checkout  https://m-a-d-n-e-s-s.googlecode.com/svn/local/trunk src
@@ -185,17 +185,17 @@ $ autoconf
 $ autoheader
 $ automake
 $ cd ..
-}}}
+</source>
 == Configure ==
-{{{
+<source>
 $ mkdir build
 $ cd build
-}}}
+</source>
 
 The configure commands below assume that Google Perftools and Google Test were installed in /opt/local with MacPorts. You need to change the paths for `--with-google-test` to the install paths for these packages. If you did not install one or both of these packages, you need to remove the corresponding options.
 
 === Lion and later ===
-{{{
+<source>
 $ ../src/configure \
 --enable-debugging \
 --disable-optimization \
@@ -204,9 +204,9 @@ $ ../src/configure \
 --with-google-test=/opt/local \
 CPPFLAGS="-ansi" \
 LDFLAGS="-framework Accelerate -Wl,-no_pie"
-}}}
+</source>
 === Snow Leopard and earlier ===
-{{{
+<source>
 $ ../src/configure \
 --enable-debugging \
 --disable-optimization \
@@ -215,17 +215,17 @@ $ ../src/configure \
 --with-google-test=/opt/local \
 CPPFLAGS="-ansi" \
 LDFLAGS="-framework Accelerate"
-}}}
+</source>
 == Build ==
-{{{
+<source>
 $ make -j
-}}}
+</source>
 
 = Information about Compiler =
 The following compiles have been tested with MADNESS on OS X and are known to work.
-  * Apple's GCC 4.2.1
-  * Apple's LLVM GCC 4.2.1
-  * Apple's Clang 2.0 (svn 2.9) and later -- Preferred
-  * LLVM Clang 2.9 and later (same as Apple's version)
-  * Intel 11.x and 12.x
+* Apple's GCC 4.2.1
+* Apple's LLVM GCC 4.2.1
+* Apple's Clang 2.0 (svn 2.9) and later -- Preferred
+* LLVM Clang 2.9 and later (same as Apple's version)
+* Intel 11.x and 12.x
 Note: Do not use GNU GCC compilers that you build yourself or those provided by MacPorts. They have significant compatibility issues on Macs and may result in strange runtime behavior.
