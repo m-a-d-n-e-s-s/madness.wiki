@@ -1,8 +1,6 @@
-#summary How to analyze performance with Tau
-
 = Introduction =
 
-*This is not working probably never will in any routine manner.  This page remains simply to retain the information.*
+'''This is not working probably never will in any routine manner. This page remains simply to retain the information.'''
 
 This is a little tricky and no doubt the script to automate the source transformations will constantly need updating as MADNESS, Tau, and compilers evolve.
 
@@ -17,40 +15,40 @@ Go to [http://www.cs.uoregon.edu/research/tau/home.php Tau's home] and download 
 Idiosyncracies in the build scripts means you'll have to run them all as root if you want to install into a system directory.
 
 Untar PDT and cd into its directory.  I built and installed it  with (as root)
-{{{
+<source>
 ./configure -GNU -prefix=/usr/local/tau
 
 make install
-}}}
+</source>
 
 Then, untar Tau and cd into its directory.  I built and installed it with (as root)
-{{{
+<source>
 ./configure -c++=g++  -cc=gcc  -fortran=gnu  -pdt_c++=g++  -mpi -mpiinc=/usr/local/mpich2-1.0.6p1/include  -mpilib=/usr/local/mpich2-1.0.6p1/lib -PROFILECALLPATH  -PROFILEMEMORY  -pthread  -LINUXTIMERS 
 
 make install
-}}}
+</source>
 You will probably have to change the MPI directory paths to reflect your installation.
 
 You can now delete the build directory.
 
 Finally, do the following (here for bash)
-{{{
+<source>
 export TAU_MAKEFILE=/usr/local/tau/i386_linux/lib/Makefile.tau-memory-callpath-linuxtimers-mpi-pthread-pdt 
 export PATH=/usr/local/tau/i386_linux/bin:$PATH
-}}}
+</source>
 
 = Issues to be aware of =
 
-  * It must be an MPI program you are profiling (due to the choice of TAU_MAKEFILE).
-  * The MPI program must either be using (directly or indirectly) the MPI C-API or must call TAU_PROFILE_SET_NODE(MPI::COMM_WORLD.Get_rank()) to let Tau know that MPI is being used and what the process ID is.  If you get apparently invalid profile files it is probably this problem.
-  * Tau does not automatically instrument header files - a big problem for MADNESS and any code making heavy use of C++ templates.
-  * Tau does not automatically instrument 1-line functions (assumed trivial).
-  * Non-standard header files (e.g., for hash_map) must have dummy versions created.
+* It must be an MPI program you are profiling (due to the choice of TAU_MAKEFILE).
+* The MPI program must either be using (directly or indirectly) the MPI C-API or must call <tt>TAU_PROFILE_SET_NODE(MPI::COMM_WORLD.Get_rank())</tt> to let Tau know that MPI is being used and what the process ID is.  If you get apparently invalid profile files it is probably this problem.
+* Tau does not automatically instrument header files - a big problem for MADNESS and any code making heavy use of C++ templates.
+* Tau does not automatically instrument 1-line functions (assumed trivial).
+* Non-standard header files (e.g., for hash_map) must have dummy versions created.
 
 = Basic profiling =
 
 Here is a simple MPI program entirely contained in a C++ source file.
-{{{
+<source>
 #include <Profile/Profiler.h>
 #include <mpi.h>
 #include <iostream>
@@ -74,20 +72,20 @@ int main(int argc, char** argv) {
     MPI::Finalize();
     return 0;
 }
-}}}
+</source>
 Save the file as test1.cc and instrument, compile, and link with 
-{{{
+<source>
 tau_cxx.sh test1.cc
-}}}
+</source>
 Key points
-  * Including the tau profiler header file to get the TAU_PROFILE_SET_NODE macro.
-  * Calling the TAU_PROFILE_SET_NODE macro.
+* Including the tau profiler header file to get the TAU_PROFILE_SET_NODE macro.
+* Calling the TAU_PROFILE_SET_NODE macro.
 
 Run the program as usual (using mpiexec, etc.) and you should have files named `profile.*.*.*` in your directory. 
 
 To analyze the files (I've limited experience with this so far)
-  * The command pprof seems to give a text-based analysis of information in the files
-  * The command paraprof seems to be a graphical tool
+* The command pprof seems to give a text-based analysis of information in the files
+* The command paraprof seems to be a graphical tool
 
 = Profiling MADNESS =
 
@@ -99,29 +97,29 @@ THIS IS STILL INCOMPLETE ... when I get things working I will finish the instruc
 
 Sampling based instrumentation is enabled by simply running configure using the following environment variables.
 
-{{{
+<source>
 export MPICC=/soft/perftools/tau/tau_latest/bgq/bin/compilers/mpicc
 export MPICXX=/soft/perftools/tau/tau_latest/bgq/bin/compilers/mpicxx
 export CC=/soft/perftools/tau/tau_latest/bgq/bin/compilers/mpicc
 export CXX=/soft/perftools/tau/tau_latest/bgq/bin/compilers/mpicxx
 export F77=/soft/perftools/tau/tau_latest/bgq/bin/compilers/mpif77
-}}}
+</source>
 
 Unfortunately, this is presently leading to a core dump at the end of the moldft calculation. TAU developer's are investigating this issue.
 
-== Manual Instrumentation (specific to BG/Q, possibly helpful to others ==
+== Manual Instrumentation (specific to BG/Q, possibly helpful to others) ==
 
 MADNESS already includes some preprocessor macros that are activated if 
 configure is run with the compiler environment variables pointing to the TAU compiler scripts instead of the regular compilers. See the header file here
-[http://code.google.com/p/m-a-d-n-e-s-s/source/browse/local/trunk/include/TAU.h TAU.h]
+[https://github.com/m-a-d-n-e-s-s/madness/blob/master/include/TAU.h TAU.h]
 and also greping for TAU_START or TAU_STOP through the code. 
 
 Then run your calculation with the following tau.conf in the current working directory:
-{{{
+<source>
 TAU_METRICS=BGQ_TIMERS
 TAU_TRACK_HEAP=0
 TAU_LITE=1
 TAU_SAMPLING=0
-}}}
+</source>
 
 Presently, there is a factor of 2X overhead with TAU. This can be further reduced by commenting out timers (TAU_START/TAU_STOP) which are called a larger number of times during program execution.
