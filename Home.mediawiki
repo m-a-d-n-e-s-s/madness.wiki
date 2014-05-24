@@ -2,10 +2,10 @@
 
 ;5/23/2014 &mdash; MADNESS has new maintainers!
 :The new maintainers (though not new to MADNESS) are:
-:* Justus Calvin is the maintainer for world.
-:* Edward Valeev is the maintainer for tensor.
-:* Scott Thornton is the maintainer for mra and chem.
-:* Florian Bischoff Florian Bischoff mar and chem.
+:* Justus Calvin &mdash; world
+:* Edward Valeev &mdash; tensor
+:* Scott Thornton &mdash; mra and chem
+:* Florian Bischoff &mdash; mar and chem
 
 ;5/23/2014 &mdash; MADNESS is moving to GitHub
 :The MADNESS group has decided to join the wonderful community of software developers on GitHub. The final transition will take place on 5/30/2014.
