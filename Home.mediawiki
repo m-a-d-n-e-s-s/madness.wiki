@@ -33,6 +33,7 @@
 = Developing MADNESS =
 
 * [[Coding Conventions]]
+* [[Recommended software stack]]
 * [[Doxygen]]
 * [[Debugging Strategies]]
 * [[Automake Files|How to write and use an automakefile in MADNESS]]
