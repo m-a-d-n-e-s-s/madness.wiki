@@ -1,0 +1,26 @@
+If running under x86 Linux this is the software stack that seems best at the moment. Best to build all of the tools using the same compiler.  Note that the LAPACK shipped with Redhat has been broken for numerous releases so you need to either use a vendor provided version or build your own.
+
+;Compiler
+:* GCC
+:* Intel
+:* Clang
+
+;MPI
+:* [http://www.mpich.org MPICH]
+:* [http://www.open-mpi.org OpenMPI]
+
+;Fast BLAS, LAPACK, etc.
+:* [http://developer.amd.com/acml3.jsp ACML] on AMD-x86
+:* [https://software.intel.com/en-us/intel-mkl/ MKL] on Intel x86 or x86_64
+:* [http://math-atlas.sourceforge.net ATLAS]
+:* [http://www.tacc.utexas.edu/resources/software Goto BLAS]
+
+;Slow BLAS and LAPACK (if you do not have access to a fast BLAS and LAPACK library)
+:* The version from your Linux distribution will work fine unless it is Redhat/Centos/Fedora in which case you must rebuild LAPACK.
+:* [http://www.netlib.org Netlib] if you cannot find anything else.
+
+We presently don't rely upon these additional packages but may do so in the near future
+;[http://hdf.ncsa.uiuc.edu/products/hdf5/index.html HDF5]
+:* We are testing with the 1.8.0b5 version
+:* After testing and seeking advice from various experts we presently do not plan to use HDF for I/O except perhaps as a compatibility feature.
+;[http://www.opendx.org/ OpenDX]
