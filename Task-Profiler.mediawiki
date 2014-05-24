@@ -4,38 +4,38 @@ MADNESS includes a task profiler, which is an event-based profiler. It records s
 
 ==Enabling Task Profiler==
 
-To enable the task profiler, configure MADNESS with the `--enable-task-profiler` option.
+To enable the task profiler, configure MADNESS with the <tt>--enable-task-profiler</tt> option.
 
 ==Generating Task Trace Files==
 
-When the task profiler is enabled, the task manager will automatically collect timing information for all tasks. The data is written to a text file before the program exits. The output file is specified with the MAD_TASKPROFILER_NAME environment variable. For example:
-{{{
+When the task profiler is enabled, the task manager will automatically collect timing information for all tasks. The data is written to a text file before the program exits. The output file is specified with the <tt>MAD_TASKPROFILER_NAME</tt> environment variable. For example:
+<source>
 export MAD_TASKPROFILER_NAME=<file name>
-}}}
+</source>
 or for C shell
-{{{
+<source>
 setenv MAD_TASKPROFILER_NAME <file name>
-}}}
+</source>
 If this environment variable is not specified, the timing data is still collected but no task profile data will be output. You will also see the following warning at the beginning of your program.
-{{{
+<source>
 !!! WARNING: MAD_TASKPROFILER_NAME not set.
 !!! WARNING: There will be no task profile output.
-}}}
+</source>
 The output file specified will be appended with MPI rank and the number of threads in your application. For example, if your file name is “world_profile” and you are using 8 threads on 2 nodes, the following files will be generated:
-{{{
+<source>
 world_profile_0x8
 world_profile_1x8
-}}}
+</source>
 one on each node.
 
 ==Generate task profiles==
 
 You can easily generate a flat profile with the taskprofile.pl script (located in src/bin):
-{{{
+<source>
 $ perl taskprofile.pl world_profile_*
-}}}
-Which will parse all files that match `world_profile_*` and combine the data. A sample profile from src/lib/world/world is given below.
-{{{
+</source>
+Which will parse all files that match <tt>world_profile_*</tt> and combine the data. A sample profile from src/lib/world/world is given below.
+<source>
 Wall time:         5.122230 (s)
 Total task time:   1.583669 (s)
 
@@ -103,4 +103,4 @@ Foo::get5(int, char, short, long, short)
           1   0.0000010  0.0000010     0    0.0000130
 0x0
           7   0.0000000  0.0000000     0    0.0000757
-}}}
+</source>
