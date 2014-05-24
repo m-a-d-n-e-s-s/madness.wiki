@@ -1,0 +1,12 @@
+= Introduction =
+
+This page describes how to add a new sub-directory to the
+apps or lib directories (or indeed anywhere).
+
+= Details =
+
+In your new subdirectory make the automake file (Makefile.am) following the instructions in AutoMakeFiles.
+Then,
+* Add your subdirectory to the list of <tt>SUBDIRS</tt> in the parent directory's automakefile. If that directory is also new you'll have to add an automakefile with just <tt>SUBDIRS</tt> specified (look in <tt>src/Makefile.am</tt> for an example) and add it to its parent <tt>SUBDIRS</tt> list.
+* At the end of <tt>configure.ac</tt>, add each new automakefile to the list of files to be generated.
+* In the top level directory (that containing configure.ac) run <tt>autoconf</tt>, then automake, and finally run <tt>configure</tt> (with any options that you need for your platform).
