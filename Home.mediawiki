@@ -28,6 +28,15 @@ See the list of Wiki pages on the right hand side.
 * A concise guide to intermediate [http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml C++] design from Google 
 * [http://www.amazon.com/Professional-C-Marc-Gregoire/dp/0470932449/ Professional C++]
 
+#summary MADNESS related mailing lists
+
+= Mailing List =
+
+Presently there is only one such list {{{madness-developers@googlegroups.com}}}
+that is intended for internal use by developers.  The list of members and message content are both private.  At the group [http://groups.google.com/group/madness-developers homepage] new members can be sent an invitation to join by any current member (though I think that one of Robert, George or Scott must approve).  The list is unmoderated.
+
+As soon as we have users who are not developers we should add a user mailing list.
+
 = Fuel =
 
 That which keeps us running.
