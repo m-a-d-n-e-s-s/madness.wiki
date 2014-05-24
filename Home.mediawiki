@@ -24,6 +24,7 @@
 * [[Build on OS X]]
 * [[Building on MCS Green Build Linux]]
 * [[Cray XT Info]]
+* [[Using ALCF]]
 
 = Running MADNESS =
 
