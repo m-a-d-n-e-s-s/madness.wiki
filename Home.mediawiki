@@ -4,6 +4,7 @@ See the list of Wiki pages on the right hand side.
 
 * [[Build on OS X]]
 * [[Building on MCS Green Build Linux]]
+* [[Cray XT Info]]
 
 = Running MADNESS =
 
@@ -13,9 +14,11 @@ See the list of Wiki pages on the right hand side.
 = Developing MADNESS =
 
 * [[Coding Conventions]]
+* [[Doxygen]]
 * [[Debugging Strategies]]
 * [[Automake Files|How to write and use an automakefile in MADNESS]]
 * [[Contributors|Contributors, developers and participants]]
+* [[Developer Activities]]
 
 '''Useful links'''
 
@@ -24,3 +27,17 @@ See the list of Wiki pages on the right hand side.
 * [http://www.cppreference.com/wiki cppreference.com]
 * A concise guide to intermediate [http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml C++] design from Google 
 * [http://www.amazon.com/Professional-C-Marc-Gregoire/dp/0470932449/ Professional C++]
+
+= Fuel =
+
+That which keeps us running.
+
+* [http://en.wikipedia.org/wiki/Mountain_Dew Diet Mountain Dew] --- especially apropos since it was first marketed in Knoxville.
+* [http://en.wikipedia.org/wiki/Snickers Snickers] --- Mmmm ....
+* [http://en.wikipedia.org/wiki/Nerds Nerds] --- You are what you eat :-)
+* [http://en.wikipedia.org/wiki/Coffee Coffee] --- And we ain't talking Nescafe.  Think [http://en.wikipedia.org/wiki/Peets Peets] arabian mocha java,  or [http://en.wikipedia.org/wiki/Lavazza Lavazza] espresso.
+
+There's nothing like a bit of Metallica to pump up the energy level 
+
+* [http://www.youtube.com/watch?v=OPV5b2SrjIY The Thing that Should Not Be] --- the lyrics are quite apropos
+* [http://www.youtube.com/watch?v=NoVavpbhBfM Disposable Heroes]
