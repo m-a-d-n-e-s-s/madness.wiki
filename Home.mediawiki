@@ -17,6 +17,7 @@ See the list of Wiki pages on the right hand side.
 * [[Doxygen]]
 * [[Debugging Strategies]]
 * [[Automake Files|How to write and use an automakefile in MADNESS]]
+* [[Move Semantics]]
 * [[Contributors|Contributors, developers and participants]]
 * [[Developer Activities]]
 
