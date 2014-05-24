@@ -1,4 +1,23 @@
-See the list of Wiki pages on the right hand side.
+= News and current events =
+
+;5/23/2014 MADNESS has new maintainers!
+:The new maintainers (but not new to MADNESS) are:
+:* Justus Calvin &mdash; World
+:* Edward Valeev &mdash; tensor
+:* Scott Thornton &mdash; mra and chem
+:* Florian Bischoff &mdash; mar and chem
+
+;5/23/2014 MADNESS is moving to GitHub
+:The MADNESS group has decided to join the wonderful community of software developers on GitHub. The final transition will take place on 5/30/2014.
+
+;5/23/2014 MADNESS Hack-a-thon
+:At the MADNESS hack-a-thin we discussed various code related issues, contemplated the move to GitHub, and choose new maintainers.
+
+;6/29/2011 MADNESS developers workshop
+:The first official MADNESS developers workshop was held at UT with 20 people in attendance from UT, ORNL, VT, NEU, ANL.
+
+;6/22/2011 R&D 100 award!
+:Its nice to know that others think we are doing some things right. [http://www.rdmag.com/Awards/RD-100-Awards/R-D-100-Awards/ Here's] the announcement.
 
 = Building MADNESS =
 
