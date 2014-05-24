@@ -1,15 +1,15 @@
-#summary Move semantics within the existing C++ standard
+= Introduction =
 
 We did implement deep copies for tensors with move semantics for optimization, and then abandoned it --- details at the bottom.
 
 = Deep and shallow copy =
 
 First some terminology. Deep copy and assignment mean that when you write 
-{{{
-   Object a, c, d;
-   Object b = a;
-   c = d;
-}}}
+<source>
+Object a, c, d;
+Object b = a;
+c = d;
+</source>
 that all data, including the contents of dynamically allocated memory, are copied.  Thus, in the above, objects `b` and `c` can be modified in-place without any effect on the objects `a` and `d` from which they were constructed or assigned.  Shallow copy and assignment instead mean that only the pointer to dynamically allocated data is copied --- new memory is not allocated and the data is not copied.  With shallow copy, modifying `b` in-place would also change `a` since the objects internally point to the same data.
 
 For large objects, shallow copy has the advantage of avoiding the additional memory consumption and cost of data motion of deep copy.  Note that whenever you pass an object into a procedure by value (rather than by reference or by pointer) that the copy constructor is invoked. Note also that the default copy and assignment operators are shallow.  One downside of shallow copy is the aliasing of data mentioned above, especially when inserting data into a container.  This aliasing also introduces pitfalls into straightforward translation of math formulas in to code.  Finally, it is hard to eliminate all ways of breaking constness, e.g., by assigning a const instance to a non-const instance using shallow assignment.
@@ -18,17 +18,17 @@ MADNESS was using shallow copy for two reasons.  First, as the simplest means of
 
 The short answer is voodoo.  It works and you don't have to care about it.  A clean solution is also part of next C++ standard.
 
-== Lvalues, rvalues and move semantics ==
+= Lvalues, rvalues and move semantics =
 
 The longer answer involves more terminology.  Variables or elements of a container must ultimately correspond to a memory location, and lvalues are the results of expressions that refer to such locations.  Non-const lvalues are the only things that can appear on the l.h.s. of assignment expressions since it makes no sense to try to assign to something that does not, at least in principle, exist in memory.  Results of expressions (e.g., `a*b` or `f(c)`) and other such temporary values are called rvalues.  It does not make sense to assign into an rvalue (and the compiler won't let you) because even if there is a corresponding location in memory it will vanish once the statement is fully evaluated.  Lvalues (const and non-const) can also serve as rvalues (they are implicitly convertible) but not vice versa.  
 
 The main point is that when assigning or copying from an rvalue you can simply use a shallow copy not a deep copy because once the copy/assignment is complete the rvalue object will be discarded.  This is termed move semantics.  Hence, we just need to figure out how to use different copy/assignment operations for lvalues and rvalues.  This is where the voodoo comes in.  Multiple C++ gurus have thought deeply about this, and our solution is based upon one of the smaller and cleaner approaches.  The new C++ standard provides yet cleaner and more powerful mechanisms, but that is a story for another decade.
- 
+
 The code at the bottom of this page illustrates how this all works.  Copy the code into a file, compile and run it.  If you can actually understand both the terminology and how it works, you are several steps down the path to C++ guru-dom.
 
 (Aside: while the Python programmer in me is shaking his head in dismay, there are conscious trade-offs in both languages.  Python gives you a flexible, typeless system that is great for rapid code development but places much greater emphasis not just on unit testing, but full component and application testing in order to avoid runtime errors that in C++ could be detected at compile time.  C++ emphasizes defining types that are constrained to behave in the desired manner, thereby enabling the compiler to detect many inappropriate use patterns and to perform extensive optimization.  Thus, the nature of runtime errors is very different in C++ from Python applications.  There are lots of examples of large systems built using Python, but note recent additions to Python include features related to type safety.)
 
-== Acknowledgements and links ==
+= Acknowledgements and links =
 
 Ed and Justus --- took me a while to understand what they were saying but they were right, as always.  It was also Ed that turned me onto Metallica --- he was right then too ([http://www.youtube.com/watch?v=wvHTKTYmdwU "Fade to Black"] is playing right now).
 
@@ -40,7 +40,7 @@ An [http://thbecker.net/articles/rvalue_references/section_01.html accessible in
 
 A [http://blogs.msdn.com/vcblog/archive/2009/02/03/rvalue-references-c-0x-features-in-vc10-part-2.aspx deep dive] into rvalue references in the next C++.
 
-== Why are we not using it? ===
+= Why are we not using it? =
 
 I've seen the deep copy future and I did not like it, so we
 are back to shallow copy tensors.  There are too many
@@ -57,9 +57,9 @@ opnion is "so what?"  The cure we have right now is much worse than
 the disease.
 
 
-== Code example ==
+= Code example =
 
-{{{
+<source>
 /*
   Objective: understand implementation of move semantics derived from
   work of David Abrahams and others at
@@ -169,4 +169,4 @@ int main() {
 
     return 0;
 }
-}}}
+</source>
