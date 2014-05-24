@@ -39,6 +39,7 @@
 * [[Automake Files|How to write and use an automakefile in MADNESS]]
 * [[Adding new sub-directories]
 * [[Move Semantics]]
+* [[Tau Performance Analysis]]
 * [[Contributors|Contributors, developers and participants]]
 * [[Developer Activities]]
 
