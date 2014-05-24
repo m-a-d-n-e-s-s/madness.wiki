@@ -1,33 +1,31 @@
-#summary Useful info and links for using the IBM BG/P and BG/Q at ANL.
-
 = Links =
 
-  * [http://www.alcf.anl.gov/resource-guides ALCF Documentation]
-  * [http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.infocenter.doc/infocenter.html IBM library documentation]
-  * [http://www.pdc.kth.se/resources/computers/bluegene Documentation] at Swedish Royal Institute of Technology
-  * [https://wiki.alcf.anl.gov/parts/index.php/Blue_Gene/Q Jeff Hammond's Blue Gene/Q page]
+* [http://www.alcf.anl.gov/resource-guides ALCF Documentation]
+* [http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.infocenter.doc/infocenter.html IBM library documentation]
+* [http://www.pdc.kth.se/resources/computers/bluegene Documentation] at Swedish Royal Institute of Technology
+* [https://wiki.alcf.anl.gov/parts/index.php/Blue_Gene/Q Jeff Hammond's Blue Gene/Q page]
 
 = Kevin's Stock MTXM code =
 
 Whether you are on Blue Gene/P or Blue Gene/Q, you will want to compile Kevin Stock's MTXM code. This must be done outside of the MADNESS build system proper with the XL compiler as GCC does not support double hummer or QPX intrinsic. This is straightforward to accomplish, but the code is buried in a non-intuitive directory.
 
-{{{
+<source>
 cd ${MADNESS_TOP_LEVEL}/src/lib/tensor/new_mtxmq/bests
 setenv TARGET BGP (or BGQ)
 make
-}}}
+</source>
 
 = Blue Gene/P =
 
 == Sources ==
 
-  * Atomic operations /bgsys/drivers/ppcfloor/arch/include/bpcore/bgp_atomic_ops.h
+* Atomic operations <tt>/bgsys/drivers/ppcfloor/arch/include/bpcore/bgp_atomic_ops.h</tt>
 
 == Environment ==
 
 This is my (RJH) .tcshrc file and fixes several errors in the previously posted environment (now tested on surveyor, intrepid, and challenger)
 
-{{{
+<source>
 setenv PATH /soft/apps/fen/autoconf-2.65/bin:$PATH
 setenv PATH /soft/apps/fen/automake-1.9.6/bin:$PATH
 
@@ -55,7 +53,7 @@ setenv CXX tmpicxx
 setenv F77 tmpif77
 
 setenv PATH /home/projects/madness/install/bin:$PATH
-}}}
+</source>
 
 == Build Instructions ==
 
@@ -64,24 +62,24 @@ We have discovered a number of issues with the compilers on Blue Gene/P. GCC 4.1
 On the very first build in a tree you should run `aclocal`.  After that, you just need to rerun `autoreconf` and `configure` (see next) only when a configuration file has been changed.
 
 Run configure
-{{{
+<source>
 ./configure --enable-debugging=yes --enable-optimization --host=powerpc-bgp-linux \
             --disable-cpp0x --disable-cpptr1 LIBS="$LIBS" CPPFLAGS="$CPPFLAGS" 
-}}}
+</source>
 
 then do
-{{{
+<source>
 make -j 4 # in order to use multiple core to compile
-}}}
+</source>
 
 == Tips and notes ==
 
- * Link against ESSL serial library (-lesslbg) not the threaded version (-lesslbgsmp)
- * Use LAPACK 3.3.1 or later. Earlier versions have some thread unsafe routines. Additionally compile with a conservation optimization level, e.g. '-O2'
- * Run a job by modifying this command
-{{{
- qsub -A mpqc4bgp -t 60 -n 1024 --mode smp --env OMP_NUM_THREADS=1:BG_APPTHREADDEPTH=1:MAD_NUM_THREADS=3:MRA_DATA_DIR=/gpfs/home/robert ./moldft
-}}}
+* Link against ESSL serial library (-lesslbg) not the threaded version (-lesslbgsmp)
+* Use LAPACK 3.3.1 or later. Earlier versions have some thread unsafe routines. Additionally compile with a conservation optimization level, e.g. '-O2'
+* Run a job by modifying this command
+<source>
+qsub -A mpqc4bgp -t 60 -n 1024 --mode smp --env OMP_NUM_THREADS=1:BG_APPTHREADDEPTH=1:MAD_NUM_THREADS=3:MRA_DATA_DIR=/gpfs/home/robert ./moldft
+</source>
 
 = Blue Gene/Q =
 
@@ -90,9 +88,9 @@ MADNESS with Elemental enable hangs using the non-legacy MPI wrapper scripts, so
 == IBM XL v. 12 ==
 Presently working but requires V1R1M2 or later driver. May 2012 or later PTF of IBM XL C/C++ for Blue Gene, V12.1 is required.
 
-You should always use the latest version of the IBM compilers, which must be set in Softenv (at ALCF - other sites might use modules, etc.) to ensure a consistent compiler toolchain.  You can put e.g. {{{@ibm-compilers-nov2012}}} in {{{~/.soft}}} or do {{{soft add @ibm-compilers-nov2012}}} from the command line.  When newer compilers are available at ALCF, replace {{{nov2012}}} as appropriate.
+You should always use the latest version of the IBM compilers, which must be set in Softenv (at ALCF - other sites might use modules, etc.) to ensure a consistent compiler toolchain.  You can put e.g. <tt>@ibm-compilers-nov2012</tt> in <tt>~/.soft</tt> or do <tt>soft add @ibm-compilers-nov2012</tt> from the command line.  When newer compilers are available at ALCF, replace <tt>nov2012</tt> as appropriate.
 
-{{{
+<source>
 #!/bin/bash -x
 
 export LANG=C
@@ -106,7 +104,7 @@ export LIBS="${LIBS} -L${XL_TOP}/xlmass/bg/7.3/bglib64 -lmass"
 export LIBS="${LIBS} -L${XL_TOP}/xlf/bg/14.1/bglib64 -lxlf90_r -lxlopt -lxl"
 export LIBS="${LIBS} -L${XL_TOP}/xlsmp/bg/3.1/bglib64 -lxlsmp "
 
-# this should not be necessary any more but there is no hard in including it
+&#35; this should not be necessary any more but there is no hard in including it
 export CPPFLAGS="-D__bgq__"
 
 export CXXFLAGS="${CPPFLAGS} -O2 -qdebug=IgnoreCvOnTopOfFunctionTypes" 
@@ -117,7 +115,7 @@ export MPICC=mpixlc_r
 export MPICXX=mpixlcxx_r 
 export CC=mpixlc_r 
 export CXX=mpixlcxx_r 
-#export F77=bgxlf90_r 
+&#35;export F77=bgxlf90_r 
 export F77=mpixlf77_r
 
 ./configure \
@@ -128,37 +126,37 @@ export F77=mpixlf77_r
    --enable-warning=IBM \
    --host=powerpc64-bgq-linux \
    --with-fortran-int32
-}}}
+</source>
 
 It is possible to use the XL built-in TR1(which is actually the TR1 from GCC
 4.4.6) instead of the MADNESS TR1 implementation, but it requires the use of an interim fix as well as an additional compiler flag. I recommend going thise route.
 
-{{{
+<source>
 export CXXFLAGS="${CPPFLAGS} -O2 -qdebug=IgnoreCvOnTopOfFunctionTypes -qlanglvl=variadictemplates -qpath=C:<path_to_interimfix>/MADNESS_MPQC_esp/interimfix/130214/exe"
-}}}
+</source>
 
 where <path_to_interimfix> is 
 
-{{{
+<source>
 /gpfs/vesta_scratch/projects
-}}}
+</source>
 on Vesta and
 
-{{{
+<source>
 /projects
-}}}
+</source>
 on Cetus and Mira.
 
 === Notes ===
 
-  * MADNESS compiled with XL occasionally gives NAN.
-  * MADNESS with Elemental support cannot be linked by XL. PMR filed.
+* MADNESS compiled with XL occasionally gives NAN.
+* MADNESS with Elemental support cannot be linked by XL. PMR filed.
 
 == GCC build Instructions ==
 
 Environmental variables tested in Cetus, Vesta, and Mira.
 
-{{{
+<source>
 #!/bin/bash -x
 
 export LANG=C
@@ -193,24 +191,24 @@ export F77=mpif77
    --enable-warning=GNU \
    --host=powerpc64-bgq-linux \
    --with-fortran-int32 
-}}}
+</source>
 
 == Running with the Elemental, a parallel dense linear algebra package == 
 
 Elemental 0.79-p1 or later is required. Elemental support can be activated with the following configure flag:
-{{{
+<source>
 --with-elemental=/home/naromero/elemental-0.79-p1-gcc
-}}}
+</source>
 
 MADNESS using Elemental MRRR algorithm for solving the Generalized EVP which is part of the LCAO initialization. MRRR algorithm is implemented in an external library which is bundled with Elemental and built by default. MRRR spawns its own set of threads by default which interfere with the MADNESS RT. It is necessary to set the following flag in your job submission script:
-{{{
+<source>
 --env PMR_NUM_THREADS=1
-}}}
+</source>
 
 
 === Romero's Elemental Build Script and Toolchain for GCC === 
 build.sh:
-{{{
+<source>
 BASE=/home/naromero
 VER=0.79-p1
 
@@ -222,10 +220,10 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=../BGQ-gnu-essl.cmake -DCMAKE_VERBOSE_MAKEFILE=T
 make -j 4
 make install
 cd .. 
-}}}
+</source>
 
 BGQ-gnu-essl.cmake:
-{{{
+<source>
 set(CMAKE_SYSTEM_NAME BlueGeneQ-static)
 
 set(GCC_ROOT  "/bgsys/drivers/ppcfloor/gnu-linux")
@@ -296,7 +294,7 @@ set(XLSMP_LIB "${IBMCMP_ROOT}/xlsmp/bg/3.1/bglib64")
 
 set(MATH_LIBS "-L${LAPACK_LIB} -llapack -L${ESSL_LIB} -lesslsmpbg -L${XLF_LIB} -lxlf90_r -L${XLSMP_LIB} -lxlsmp -lxlopt
  -lxlfmath -lxl -lm -lgfortran -lpthread -ldl -Wl,--allow-multiple-definition")
-}}}
+</source>
 
 === Elemental for BG/Q, all permutations of compilers and BLAS  ===
 [https://wiki.alcf.anl.gov/parts/index.php/Elemental Jeff Hammond's Elemental build instructions.]
@@ -305,23 +303,23 @@ set(MATH_LIBS "-L${LAPACK_LIB} -llapack -L${ESSL_LIB} -lesslsmpbg -L${XLF_LIB} -
 This is not well tested at all, but preliminary findings indicate that it probably works.
 
 Obtain BG version of Intel TBB from the ANL repo:
-{{{
+<source>
 svn co https://repo.anl-external.org/repos/BlueTBB/tbb41_20130314oss tbb41_20130314oss
-}}}
+</source>
 
 Build it:
-{{{
+<source>
 make extra_inc=big_iron.inc arch=bg
-}}}
+</source>
 
 Append the following configure options:
-{{{
+<source>
    --with-tbb=yes \
    --with-tbb-include=/home/naromero/tbb41_20130314oss/include \
    --with-tbb-lib=/home/naromero/tbb41_20130314oss/build/linux_bg_gcc_cc4.4.6_libc2.12_kernel2.6.32_debug
-}}}
+</source>
 
 Build as you would normally. You will need to add the following flag to run due to some limitation in the BG version of Intel TBB:
-{{{
+<source>
 __TBB_DEFAULT_NUM_THREADS=1
-}}}
+</source>
