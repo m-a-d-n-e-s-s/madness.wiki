@@ -74,7 +74,7 @@ Note: If you are behind a firewall or proxy and having trouble syncing portfiles
 
 You can install the remaining software need by MADNESS with MacPorts.
 <source>
-$ sudo port install autoconf automake libtool google-test git eigen3 doxygen mpich-default
+$ sudo port install autoconf automake libtool pkgconfig git eigen3 doxygen mpich-default
 </source>
 *Note:* Older versions of Xcode included autoconf and automake, but they are very old and do not work correctly with MADNESS. <br>
 *Note:* Gperftools 2.0 does not work correctly on OS X. If you want/need Google Perftools, 1.7 is partially functional. You will need to build it from source. Unless you intend to use the it for profiling purposes, you should not install or use Google Perftools.
