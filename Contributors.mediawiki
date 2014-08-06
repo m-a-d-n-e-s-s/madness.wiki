@@ -24,6 +24,7 @@ fixing problems, etc., are all important.
 * Lucas Monzon (UC Boulder)
 * Fernando Perez (UCB)
 * Junchen Pei (UT-ORNL)
+* Samyam Rajbhandari (**THE** OSU)
 * Matt Reuter (NWU)
 * Adam Richie-Halford (UW)
 * Nichols A. Romero (ANL)
