@@ -1,0 +1,47 @@
+= Introduction =
+
+MADNESS has several runtime environment variables that affect the behavior of the program. You should set these runtime variables in the same way you would set other environment variables such as PATH (i.e. with <code>export</code> or <code>setenv</code>for Bash and Csh, respectively).
+
+= Environment Variables =
+
+== MAD_NUM_THREADS == 
+
+Default = The number of CPU cores (or hardware threads)<br>
+Minimum = 1 (if &lt; 1, then 1 is assumed)
+
+This variable is responsible for controlling the number of threads in the MADNESS thread pool. The number of threads in the thread pool is equal to <code>MAD_NUM_THREADS - 1</code>. The "<code>- 1</code>" is for the main thread. For example, if MAD_NUM_THREADS is equal to 8, there will be 7 threads in the thread pool. If MAD_NUM_THREADS is equal to 1 or 0, then there will be 1 main thread and 0 threads in the thread pool.
+
+NOTE: MADNESS will spawn an additional communication thread in each process if the number of MPI processes is greater than 1. The communication thread is not included in the number given by <code>MAD_NUM_THREADS</code>.
+
+== MAD_SEND_BUFFERS ==
+
+Default = 32<br>
+Default on Cray XT = 512<br>
+Minimum = 32<br>
+
+This variable controls the number of send buffers used by MADNESS's active messaging system.
+
+== MAD_RECV_BUFFERS ==
+
+Default = 32<br>
+Default on Cray XT = 128<br>
+Minimum = 32<br>
+
+This variable controls the number of receive buffers used by MADNESS's active messaging system.
+
+== MAD_BUFFER_SIZE ==
+
+Default = 1572864 bytes (= 1.5 MB)<br>
+Minimum = 1 kB<br>
+
+This variable controls the size of send and receive buffers used by MADNESS's active messaging system. The value is assumed to be bytes unless a unit is specified (kB (or KB), MB, or GB).
+
+== MAD_TASKPROFILER_NAME ==
+
+This variable specifies the output file name for MADNESS's task profiler. This name can include the full path. 
+
+NOTE: It is only used if MADNESS was configured with the task profiler enabled.
+
+== MRA_DATA_DIR ==
+
+This variable specifies the MRA data directory. TODO: Add additional details.
