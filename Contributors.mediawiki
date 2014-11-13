@@ -20,7 +20,7 @@ fixing problems, etc., are all important.
 * Justus Calvin (VTech)
 * Tetsuya Kato (Toyohashi University of Technology)
 * Predrag Krstic (ORNL)
-* Benjamin Mintz (ORNL)
+* Benjamin Mintz (formerly ORNL)
 * Martin Mohlenkamp (U Ohio)
 * Lucas Monzon (UC Boulder)
 * Fernando Perez (UCB)
