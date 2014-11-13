@@ -10,75 +10,9 @@
 Whether you are on Blue Gene/P or Blue Gene/Q, you will want to compile Kevin Stock's MTXM code. This must be done outside of the MADNESS build system proper with the XL compiler as GCC does not support double hummer or QPX intrinsic. This is straightforward to accomplish, but the code is buried in a non-intuitive directory.
 
 <source>
-cd ${MADNESS_TOP_LEVEL}/src/lib/tensor/new_mtxmq/bests
+cd ${MADNESS_TOP_LEVEL}/src/madness/tensor/new_mtxmq/bests
 setenv TARGET BGP (or BGQ)
 make
-</source>
-
-= Blue Gene/P =
-
-== Sources ==
-
-* Atomic operations <tt>/bgsys/drivers/ppcfloor/arch/include/bpcore/bgp_atomic_ops.h</tt>
-
-== Environment ==
-
-This is my (RJH) .tcshrc file and fixes several errors in the previously posted environment (now tested on surveyor, intrepid, and challenger)
-
-<source>
-setenv PATH /soft/apps/fen/autoconf-2.65/bin:$PATH
-setenv PATH /soft/apps/fen/automake-1.9.6/bin:$PATH
-
-setenv LANG C
-setenv XL_TOP "/soft/apps/ibmcmp-dec2011"
-
-setenv LIBS ""
-setenv LIBS "${LIBS} -L/home/projects/madness/install/lib -lmylapack"
-setenv LIBS "${LIBS} -L/gpfs/home/robert/trunk/src/lib/tensor/new_mtxmq/bests -lBGPmTxm"
-setenv LIBS "${LIBS} -L/soft/apps/ESSL-4.4.1-0/lib -lesslbg"
-setenv LIBS "${LIBS} -L${XL_TOP}/xlmass/bg/4.4/bglib -lmass"
-setenv LIBS "${LIBS} -L${XL_TOP}/vacpp/bg/9.0/bglib -libmc++"
-setenv LIBS "${LIBS} -L${XL_TOP}/xlf/bg/11.1/bglib -lxlf90_r -lxlfmath -lxl"
-setenv LIBS "${LIBS} -L${XL_TOP}/xlsmp/bg/1.7/bglib -lxlsmp "
-
-setenv CPPFLAGS "-I."
-setenv CPPFLAGS "${CPPFLAGS} -I/bgsys/drivers/ppcfloor/arch/include "
-setenv CPPFLAGS "${CPPFLAGS} -I/bgsys/drivers/ppcfloor/comm/include "
-
-setenv PATH /soft/apps/current/gcc-4.3.2/comm/default/bin:$PATH
-setenv MPICC tmpicc
-setenv MPICXX tmpicxx
-setenv CC tmpicc
-setenv CXX tmpicxx
-setenv F77 tmpif77
-
-setenv PATH /home/projects/madness/install/bin:$PATH
-</source>
-
-== Build Instructions ==
-
-We have discovered a number of issues with the compilers on Blue Gene/P. GCC 4.1.2 with a compile level at -O0 produces thread unsafe code.  IBM's XLC++ compiler does not generate correct code, so do not use it. We recommend the use of GCC 4.3.2 (accomplished by the above environment). The versions of `aclocal` and `autoreconf` in the project directory should work OK (and are set in the above environment).
-
-On the very first build in a tree you should run `aclocal`.  After that, you just need to rerun `autoreconf` and `configure` (see next) only when a configuration file has been changed.
-
-Run configure
-<source>
-./configure --enable-debugging=yes --enable-optimization --host=powerpc-bgp-linux \
-            --disable-cpp0x --disable-cpptr1 LIBS="$LIBS" CPPFLAGS="$CPPFLAGS" 
-</source>
-
-then do
-<source>
-make -j 4 # in order to use multiple core to compile
-</source>
-
-== Tips and notes ==
-
-* Link against ESSL serial library (-lesslbg) not the threaded version (-lesslbgsmp)
-* Use LAPACK 3.3.1 or later. Earlier versions have some thread unsafe routines. Additionally compile with a conservation optimization level, e.g. '-O2'
-* Run a job by modifying this command
-<source>
-qsub -A mpqc4bgp -t 60 -n 1024 --mode smp --env OMP_NUM_THREADS=1:BG_APPTHREADDEPTH=1:MAD_NUM_THREADS=3:MRA_DATA_DIR=/gpfs/home/robert ./moldft
 </source>
 
 = Blue Gene/Q =
