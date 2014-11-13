@@ -11,7 +11,7 @@ fixing problems, etc., are all important.
 * Diego Galindo (ORNL)
 * Zhenting Gan (formerly ORNL)
 * Jacob Fosso Tande (UT)
-* Jeff Hammond (ANL)
+* Jeff Hammond (Intel Labs)
 * Robert Harrison (SBU)
 * Rebecca Hartman-Baker (formerly ORNL)
 * Judith Hill (ORNL)
