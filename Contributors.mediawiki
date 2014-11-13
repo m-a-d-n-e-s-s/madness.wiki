@@ -35,7 +35,7 @@ fixing problems, etc., are all important.
 * Shinichiro Sugiki (formerly ORNL)
 * Scott Thornton (UT)
 * Edward Valeev (VTech)
-* Álvaro Vázquez-Mayagoitia (UT)
+* Álvaro Vázquez-Mayagoitia (ANL)
 * Nicholas Vence (UT)
 * Rick Weber (UT)
 * Takeshi Yanai (IMS, Japan)
