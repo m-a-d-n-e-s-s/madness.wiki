@@ -13,12 +13,6 @@
 ;5/23/2014 &mdash; MADNESS Hack-a-thon
 :At the MADNESS hack-a-thin we discussed various code related issues, contemplated the move to GitHub, and choose new maintainers.
 
-;6/29/2011 &mdash; MADNESS developers workshop
-:The first official MADNESS developers workshop was held at UT with 20 people in attendance from UT, ORNL, VT, NEU, ANL.
-
-;6/22/2011 &mdash; R&D 100 award!
-:Its nice to know that others think we are doing some things right. [http://www.rdmag.com/Awards/RD-100-Awards/R-D-100-Awards/ Here's] the announcement.
-
 = Building MADNESS =
 
 * [[Build on OS X]]
