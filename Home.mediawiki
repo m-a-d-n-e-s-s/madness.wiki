@@ -1,5 +1,7 @@
 = News and current events =
 
+;11/13/2014 - 11/14/2014 &mdash; MADNESS developers' meeting at Argonne National Laboratory
+
 ;5/23/2014 &mdash; MADNESS has new maintainers!
 :The new maintainers (though not new to MADNESS) are:
 :* Justus Calvin &mdash; world
@@ -55,17 +57,3 @@ Presently there is only one such list {{{madness-developers@googlegroups.com}}}
 that is intended for internal use by developers.  The list of members and message content are both private.  At the group [http://groups.google.com/group/madness-developers homepage] new members can be sent an invitation to join by any current member (though I think that one of Robert, George or Scott must approve).  The list is unmoderated.
 
 As soon as we have users who are not developers we should add a user mailing list.
-
-= Fuel =
-
-That which keeps us running.
-
-* [http://en.wikipedia.org/wiki/Mountain_Dew Diet Mountain Dew] --- especially apropos since it was first marketed in Knoxville.
-* [http://en.wikipedia.org/wiki/Snickers Snickers] --- Mmmm ....
-* [http://en.wikipedia.org/wiki/Nerds Nerds] --- You are what you eat :-)
-* [http://en.wikipedia.org/wiki/Coffee Coffee] --- And we ain't talking Nescafe.  Think [http://en.wikipedia.org/wiki/Peets Peets] arabian mocha java,  or [http://en.wikipedia.org/wiki/Lavazza Lavazza] espresso.
-
-There's nothing like a bit of Metallica to pump up the energy level 
-
-* [http://www.youtube.com/watch?v=OPV5b2SrjIY The Thing that Should Not Be] --- the lyrics are quite apropos
-* [http://www.youtube.com/watch?v=NoVavpbhBfM Disposable Heroes]Welcome to the MADNESS wiki!
