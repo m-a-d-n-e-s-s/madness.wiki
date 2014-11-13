@@ -36,6 +36,6 @@ fixing problems, etc., are all important.
 * Scott Thornton (UT)
 * Edward Valeev (VTech)
 * Álvaro Vázquez-Mayagoitia (ANL)
-* Nicholas Vence (UT)
+* Nicholas Vence (formerly UT)
 * Rick Weber (UT)
 * Takeshi Yanai (IMS, Japan)
