@@ -1,19 +1,20 @@
 = News and current events =
 
-;11/13/2014 - 11/14/2014 &mdash; MADNESS developers' meeting at Argonne National Laboratory
+;11/13/2014 - 11/14/2014 &mdash; MADNESS developers' meeting 
+:The MADNESS developers are meeting at Argonne National Laboratory to discuss the current state of the code and plans for the future.
 
 ;5/23/2014 &mdash; MADNESS has new maintainers!
 :The new maintainers (though not new to MADNESS) are:
 :* Justus Calvin &mdash; world
 :* Edward Valeev &mdash; tensor
 :* Scott Thornton &mdash; mra and chem
-:* Florian Bischoff &mdash; mar and chem
+:* Florian Bischoff &mdash; mra and chem
 
 ;5/23/2014 &mdash; MADNESS is moving to GitHub
 :The MADNESS group has decided to join the wonderful community of software developers on GitHub. The final transition will take place on 5/30/2014.
 
 ;5/23/2014 &mdash; MADNESS Hack-a-thon
-:At the MADNESS hack-a-thin we discussed various code related issues, contemplated the move to GitHub, and choose new maintainers.
+:At the MADNESS hack-a-thon we discussed various code related issues, contemplated the move to GitHub, and choose new maintainers.
 
 = Building MADNESS =
 
