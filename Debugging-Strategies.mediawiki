@@ -1,4 +1,4 @@
-#summary Tips to find low-level bugs
+== Tips to find low-level bugs ==
 
 The basic programming model is software data flow with each sub-task (a node on the execution graph) guaranteed to complete and with all dependencies (edges on the execution graph) managed by Futures as arguments and return value.  Thus, debugging mostly revolves
 around ensuring that 
