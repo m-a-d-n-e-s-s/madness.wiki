@@ -19,7 +19,7 @@
 = Building MADNESS =
 
 * [[Build on OS X]]
-* [[Building on MCS Green Build Linux]]
+* [[Building on Ubuntu]]
 * [[Cray XT Info]]
 * [[Using ALCF]]
 
