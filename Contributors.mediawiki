@@ -13,7 +13,7 @@ fixing problems, etc., are all important.
 * Jacob Fosso Tande (UT)
 * Jeff Hammond (ANL)
 * Robert Harrison (SBU)
-* Rebecca Hartman-Baker (ORNL)
+* Rebecca Hartman-Baker (formerly ORNL)
 * Judith Hill (ORNL)
 * Takahiro Ii (Toyohashi University of Technology)
 * Jun Jia (ORNL)
