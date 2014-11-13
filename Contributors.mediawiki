@@ -33,7 +33,7 @@ fixing problems, etc., are all important.
 * Hideo Sekino (Toyohashi University of Technology)
 * Paul Sutter (UIUC)
 * Shinichiro Sugiki (formerly ORNL)
-* Scott Thornton (UT)
+* Scott Thornton (SBU)
 * Edward Valeev (VTech)
 * Álvaro Vázquez-Mayagoitia (ANL)
 * Nicholas Vence (formerly UT)
