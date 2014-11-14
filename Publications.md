@@ -16,6 +16,8 @@
 ###2006
 ###2005
 ###2004
+-R. J. Harrison, G. I. Fann, T. Yanai, Z. Gan, G. Beylkin. "Multiresolution Quantum Chemistry: Basic Theory and Initial Applications". [J. Chem. Phys. **121**, pp. 11587-11598](http://scitation.aip.org/content/aip/journal/jcp/121/23/10.1063/1.1791051).
+
 -T. Yanai, G. I. Fann, Z. Gan, R. J. Harrison, G. Beylkin. "Multiresolution Quantum Chemistry in Multiwavelet Bases: Hartree–Fock Exchange". [J. Chem. Phys. **121**, pp. 6680-6686](http://scitation.aip.org/content/aip/journal/jcp/121/14/10.1063/1.1790931).
 
 -T. Yanai, G. I. Fann, Z. Gan, R. J. Harrison, G. Beylkin. "Multiresolution Quantum Chemistry in Multiwavelet Bases: Analytic Derivatives for Hartree–Fock and Density Functional Theory". [J. Chem. Phys. **121**, pp. 2286-2876](http://scitation.aip.org/content/aip/journal/jcp/121/7/10.1063/1.1768161).
