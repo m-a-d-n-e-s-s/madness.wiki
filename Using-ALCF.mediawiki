@@ -90,6 +90,63 @@ on Cetus and Mira.
 
 Environmental variables tested in Cetus, Vesta, and Mira.
 
+See instruction on HOWTO install Elemental 0.84 here link.
+
+Your ~/.soft file must have:
+<source>
++mpiwrapper-bgclang
+</source>
+And it must have disabled any other wrappers of MPI, ie, +mpiwrapper-xl.
+
+
+This is an example of HOWTO compile with Clang+Elemental+LibXC+libMADMXM.
+
+<source>
+#!/bin/bash -x
+export LANG=C
+export IBMCMP_ROOT="/soft/compilers/ibmcmp-aug2014"
+export LAPACK_LIB=/soft/libraries/alcf/current/xl/LAPACK/lib
+export ESSL_LIB=/soft/libraries/essl/current/essl/5.1/lib64
+export XLF_LIB=${IBMCMP_ROOT}/xlf/bg/14.1/bglib64
+export XLSMP_LIB=${IBMCMP_ROOT}/xlsmp/bg/3.1/bglib64
+export XLMASS_LIB=${IBMCMP_ROOT}/xlmass/bg/7.3/bglib64
+export MATH_LIBS="-L${XLMASS_LIB} -lmassv -lmass -L${LAPACK_LIB} -llapack \
+                  -L${ESSL_LIB} -lesslbg -L${XLF_LIB} -lxlf90_r \
+                  -L${XLSMP_LIB} -lxlsmp -ldl  -lxlopt -lxlfmath -lxl \
+                  -Wl,--allow-multiple-definition"
+
+export LIBS="${MATH_LIBS} ${LIBS} -L/home/avazquez/install/lib  -lMADMTXM "
+export CPPFLAGS="-D__bgq__"
+
+export CXXFLAGS="${CPPFLAGS} -O2 -std=c++0x "
+export CFLAGS="-O2"
+export FFLAGS="-O2"
+
+
+export CLANG_ROOT=/home/projects/llvm
+export CLANG_MPI_ROOT=/home/projects/llvm/mpi/bgclang
+
+export CC=${CLANG_ROOT}/wbin/bgclang
+export CXX=${CLANG_ROOT}/wbin/bgclang++11
+export F77=${GCC_ROOT}/bin/${GCC_NAME}-gfortran
+export MPICC=${CLANG_MPI_ROOT}/bin/mpiclang
+export MPICXX=${CLANG_MPI_ROOT}/bin/mpiclang++11
+
+./configure \
+   --enable-debugging=yes \
+   --enable-optimal=no \
+   --enable-optimization=no \
+   --enable-warning=GNU \
+   --with-elemental="/home/avazquez/public/install/local/elemental-0.84"\
+   --with-libxc="/home/avazquez/public/install"\
+   --host=powerpc64-bgq-linux \
+   --with-fortran-int32 
+</source>
+
+== GCC build Instructions ==
+
+Environmental variables tested in Cetus, Vesta, and Mira.
+
 <source>
 #!/bin/bash -x
 
