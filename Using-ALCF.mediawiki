@@ -11,7 +11,7 @@ Whether you are on Blue Gene/P or Blue Gene/Q, you will want to compile Kevin St
 
 <source>
 cd ${MADNESS_TOP_LEVEL}/src/madness/tensor/new_mtxmq/bests
-setenv TARGET BGP (or BGQ)
+setenv TARGET BGQ)
 make
 </source>
 
@@ -86,7 +86,7 @@ on Cetus and Mira.
 * MADNESS compiled with XL occasionally gives NAN.
 * MADNESS with Elemental support cannot be linked by XL. PMR filed.
 
-== GCC build Instructions ==
+== Clang build Instructions ==
 
 Environmental variables tested in Cetus, Vesta, and Mira.
 
@@ -115,7 +115,7 @@ export MATH_LIBS="-L${XLMASS_LIB} -lmassv -lmass -L${LAPACK_LIB} -llapack \
                   -L${XLSMP_LIB} -lxlsmp -ldl  -lxlopt -lxlfmath -lxl \
                   -Wl,--allow-multiple-definition"
 
-export LIBS="${MATH_LIBS} ${LIBS} -L/home/avazquez/install/lib  -lMADMTXM "
+export LIBS="${MATH_LIBS} ${LIBS} -L/home/avazquez/public/install/lib  -lMADMTXM "
 export CPPFLAGS="-D__bgq__"
 
 export CXXFLAGS="${CPPFLAGS} -O2 -std=c++0x "
@@ -147,48 +147,13 @@ export MPICXX=${CLANG_MPI_ROOT}/bin/mpiclang++11
 
 Environmental variables tested in Cetus, Vesta, and Mira.
 
-<source>
-#!/bin/bash -x
-
-export LANG=C
-
-export XL_TOP="${IBM_MAIN_DIR}"
-
-export LIBS="${LIBS} -L/soft/libraries/alcf/current/xl/LAPACK/lib -llapack"
-export LIBS="${LIBS} -L/home/naromero/madness-gcc-trunk/src/lib/tensor/new_mtxmq/bests -lMADMTXM"
-export LIBS="${LIBS} -L/soft/libraries/essl/current/lib64 -lesslbg"
-export LIBS="${LIBS} -L${XL_TOP}/xlmass/bg/7.3/bglib64 -lmass"
-export LIBS="${LIBS} -L${XL_TOP}/xlf/bg/14.1/bglib64 -lxlf90_r -lxlopt -lxl -ldl"
-export LIBS="${LIBS} -L${XL_TOP}/xlsmp/bg/3.1/bglib64 -lxlsmp "
-
-export CPPFLAGS="-D__bgq__"
-
-export CXXFLAGS="-O2"
-export CFLAGS="-O2"
-export FFLAGS="-O2"
-
-
-export MPICC=mpicc
-export MPICXX=mpicxx
-export CC=mpicc
-export CXX=mpicxx
-export F77=mpif77
-
-./configure \
-   --with-google-test=/home/naromero/gtest-1.6.0-GCC4.4.6 \
-   --enable-debugging=yes \
-   --enable-optimal=no \
-   --enable-optimization=no \
-   --enable-warning=GNU \
-   --host=powerpc64-bgq-linux \
-   --with-fortran-int32 
-</source>
+Incomplete
 
 == Running with the Elemental, a parallel dense linear algebra package == 
 
-Elemental 0.79-p1 or later is required. Elemental support can be activated with the following configure flag:
+Elemental 0.84 is only supported. Elemental support can be activated with the following configure flag:
 <source>
---with-elemental=/home/naromero/elemental-0.79-p1-gcc
+--with-elemental=<elemental-0.84 path>
 </source>
 
 MADNESS using Elemental MRRR algorithm for solving the Generalized EVP which is part of the LCAO initialization. MRRR algorithm is implemented in an external library which is bundled with Elemental and built by default. MRRR spawns its own set of threads by default which interfere with the MADNESS RT. It is necessary to set the following flag in your job submission script:
