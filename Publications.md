@@ -7,6 +7,7 @@
 ###2013
 ###2012
 -M. G. Reuter, J. C. Hill, R. J. Harrison. "Solving PDEs in Irregular Geometries with Multiresolution Methods I: Embedded Dirichlet Boundary Conditions". [Comput. Phys. Commun. **183**, pp. 1-7](http://www.sciencedirect.com/science/article/pii/S0010465511002396).
+
 ###2011
 ###2010
 ###2009
@@ -16,6 +17,8 @@
 ###2005
 ###2004
 -T. Yanai, G. I. Fann, Z. Gan, R. J. Harrison, G. Beylkin. "Multiresolution Quantum Chemistry in Multiwavelet Bases: Hartree–Fock Exchange". [J. Chem. Phys. **121**, pp. 6680-6686](http://scitation.aip.org/content/aip/journal/jcp/121/14/10.1063/1.1790931).
+
 -T. Yanai, G. I. Fann, Z. Gan, R. J. Harrison, G. Beylkin. "Multiresolution Quantum Chemistry in Multiwavelet Bases: Analytic Derivatives for Hartree–Fock and Density Functional Theory". [J. Chem. Phys. **121**, pp. 2286-2876](http://scitation.aip.org/content/aip/journal/jcp/121/7/10.1063/1.1768161).
+
 ###2002
 -B. Alpert, G. Beylkin, D. Gines, L. Vozovoi. "Adaptive Solution of Partial Differential Equations in Multiwavelet Bases". [J. Comput. Phys. **182**, pp. 149-190](http://www.sciencedirect.com/science/article/pii/S0021999102971603).
