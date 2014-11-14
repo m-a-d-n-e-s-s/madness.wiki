@@ -6,7 +6,7 @@
 ###2011
 ###2010
 ###2009
--G. I. Fann, J. Pei, R. J. Harrison, J. Jia, J. Hill, M. Ou, W. Nazarewicz, W. A. Shelton, N. Schunck. "Fast Multiresolution Methods for Density Functional Theory in Nuclear Physics". [J. Phys.: Conf. Series. **180**, no. 012080](http://iopscience.iop.org/1742-6596/180/1/012080).
+-G. I. Fann, J. Pei, R. J. Harrison, J. Jia, J. Hill, M. Ou, W. Nazarewicz, W. A. Shelton, N. Schunck. "Fast Multiresolution Methods for Density Functional Theory in Nuclear Physics". [J. Phys.: Conf. Series **180**, no. 012080](http://iopscience.iop.org/1742-6596/180/1/012080).
 
 ###2007
 -G. Beylkin, R. Cramer, G. Fann, R. J. Harrison. "Multiresolution Separated Representations of Singular and Weakly Singular Operators". [Appl. Comput. Harmon. Anal. **23**, pp. 235-253](http://www.sciencedirect.com/science/article/pii/S1063520307000048).
