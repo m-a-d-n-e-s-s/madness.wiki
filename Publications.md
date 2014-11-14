@@ -1,11 +1,11 @@
-##Relevant Publications
-
-##2014
+###2014
 -A
 -A
 
 ###2013
 ###2012
+-M. G. Reuter, M. A. Ratner, T. Seideman. "Laser Alignment as a Route to Ultrafast Control of Electron Transport through Junctions". [Phys. Rev. A **86**, no. 013426](http://journals.aps.org/pra/abstract/10.1103/PhysRevA.86.013426).
+
 -M. G. Reuter, J. C. Hill, R. J. Harrison. "Solving PDEs in Irregular Geometries with Multiresolution Methods I: Embedded Dirichlet Boundary Conditions". [Comput. Phys. Commun. **183**, pp. 1-7](http://www.sciencedirect.com/science/article/pii/S0010465511002396).
 
 ###2011
