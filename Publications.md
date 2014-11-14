@@ -1,8 +1,3 @@
-###2014
--A
--A
-
-###2013
 ###2012
 -M. G. Reuter, M. A. Ratner, T. Seideman. "Laser Alignment as a Route to Ultrafast Control of Electron Transport through Junctions". [Phys. Rev. A **86**, no. 013426](http://journals.aps.org/pra/abstract/10.1103/PhysRevA.86.013426).
 
@@ -13,8 +8,8 @@
 ###2009
 ###2008
 ###2007
-###2006
-###2005
+-G. Beylkin, R. Cramer, G. Fann, R. J. Harrison. "Multiresolution Separated Representations of Singular and Weakly Singular Operators". [Appl. Comput. Harmon. Anal. **23**, pp. 235-253](http://www.sciencedirect.com/science/article/pii/S1063520307000048).
+
 ###2004
 -R. J. Harrison, G. I. Fann, T. Yanai, Z. Gan, G. Beylkin. "Multiresolution Quantum Chemistry: Basic Theory and Initial Applications". [J. Chem. Phys. **121**, pp. 11587-11598](http://scitation.aip.org/content/aip/journal/jcp/121/23/10.1063/1.1791051).
 
