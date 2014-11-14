@@ -1,9 +1,10 @@
 ###2012
 -M. G. Reuter, M. A. Ratner, T. Seideman. "Laser Alignment as a Route to Ultrafast Control of Electron Transport through Junctions". [Phys. Rev. A **86**, no. 013426](http://journals.aps.org/pra/abstract/10.1103/PhysRevA.86.013426).
 
+-N. Vence, R. Harrison, P. Krstic. "Attosecond Electron Dynamics: A Multiresolution Approach". [Phys. Rev. A **85**, no. 033403](http://journals.aps.org/pra/abstract/10.1103/PhysRevA.85.033403).
+
 -M. G. Reuter, J. C. Hill, R. J. Harrison. "Solving PDEs in Irregular Geometries with Multiresolution Methods I: Embedded Dirichlet Boundary Conditions". [Comput. Phys. Commun. **183**, pp. 1-7](http://www.sciencedirect.com/science/article/pii/S0010465511002396).
 
-###2011
 ###2010
 -J. Jia, R. Harrison, G. Fann. "Fast transform from an adaptive multi-wavelet representation to a partial Fourier representation". [J. Comput. Phys. **229**, pp. 5870-5878](http://www.sciencedirect.com/science/article/pii/S0021999110001828).
 
