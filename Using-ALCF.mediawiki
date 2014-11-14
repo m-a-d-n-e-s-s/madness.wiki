@@ -261,7 +261,7 @@ endif()
 
 </source>
 
-=== Running with Intel TBB ===
+= Running with Intel TBB =
 This is not well tested at all, but preliminary findings indicate that it probably works.
 
 Obtain BG version of Intel TBB from the ANL repo:
