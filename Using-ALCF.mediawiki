@@ -147,7 +147,7 @@ export MPICXX=${CLANG_MPI_ROOT}/bin/mpiclang++11
 
 Environmental variables tested in Cetus, Vesta, and Mira.
 
-Incomplete
+Incomplete, MADNESS support only GCC/GNU 4.8.3
 
 == Running with the Elemental, a parallel dense linear algebra package == 
 
