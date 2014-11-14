@@ -5,6 +5,8 @@
 
 ###2011
 ###2010
+-J. Jia, R. Harrison, G. Fann. "Fast transform from an adaptive multi-wavelet representation to a partial Fourier representation". [J. Comput. Phys. **229**, pp. 5870-5878](http://www.sciencedirect.com/science/article/pii/S0021999110001828).
+
 ###2009
 -G. I. Fann, J. Pei, R. J. Harrison, J. Jia, J. Hill, M. Ou, W. Nazarewicz, W. A. Shelton, N. Schunck. "Fast Multiresolution Methods for Density Functional Theory in Nuclear Physics". [J. Phys.: Conf. Series **180**, no. 012080](http://iopscience.iop.org/1742-6596/180/1/012080).
 
