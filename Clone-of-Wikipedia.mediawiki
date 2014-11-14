@@ -1,0 +1,134 @@
+{{Infobox software
+| name                   = MADNESS
+| author                = [[George Fann]], [[Robert J. Harrison]]
+| developer              = [[Oak Ridge National Laboratory]], [[Stony Brook University]], [[Virginia Tech]], [[Argonne National Laboratory]]
+| released               = Forthcoming
+| operating_system = [[Cross-platform]]
+| genre                   = Scientific simulation software
+| license                = [[GNU GPL]] v2
+| source model           = [[Open source]]
+| language               = [[C++]]
+| website                = [https://github.com/m-a-d-n-e-s-s/madness]	
+}}
+
+'''MADNESS''' ('''Multiresolution Adaptive Numerical Environment for Scientific Simulation''')
+is a high-level software environment for the solution of [[integral equations|integral]] and [[differential equations]] in many dimensions using adaptive and fast harmonic analysis methods with guaranteed precision based on [[multiresolution analysis]]
+<ref>{{cite journal|last1 = Beylkin|first1 = Gregory|last3 = Harrison|first3 = Robert J.|last4 = Kurcz|first2 = Christopher|last2=Fann|first2=George|last5=Monzón|first5=Lucas|title = Multiresolution representation of operators with boundary conditions on simple domains|journal = Applied and Computational Harmonic Analysis|volume = 33|issue = 1|pages = 109–139|year = 2012|doi = 10.1016/j.acha.2011.10.001|url = http://www.sciencedirect.com/science/article/pii/S1063520311001072}}</ref>
+<ref>{{cite journal|last1 = Fann|first1 = George|last2 = Beylkin|first2 = Gregory|last3 = Harrison|first3 = Robert J.|last4 = Jordan|first4 = Kirk E.|title = Singular operators in multiwavelet bases|journal = [[IBM]] Journal of Research and Development|volume = 48|issue = 2|pages = 161–171|year = 2004|doi = 10.1147/rd.482.0161|url = http://dx.doi.org/10.1147/rd.482.0161}}</ref>
+and separated representations
+.<ref>{{cite journal|last1 = Beylkin|first1 = Gregory|last4 = Harrison|first4 = Robert J.|last2 = Cramer|first2 = Robert|last3=Fann|first3=George|title = Multiresolution separated representations of singular and weakly singular operators|journal = Applied and Computational Harmonic Analysis|volume = 23|issue = 2|pages = 235–253|year = 2007|doi = 10.1016/j.acha.2007.01.001|url = http://www.sciencedirect.com/science/article/pii/S1063520307000048}}</ref>
+
+There are three main components to MADNESS. At the lowest level is a [[petascale]] [[parallel programming]] environment
+<ref>{{cite journal|last1 = Thornton|first1 = W. Scott|last2 = Vence|first2 = Nicholas|last3 = Harrison|first3 = Robert E.|title = Introducing the MADNESS numerical framework for petascale computing|journal = Proceedings of the Cray User Group Conference|year = 2009|url = http://www.cug.org/5-publications/proceedings_attendee_lists/CUG09CD/S09_Proceedings/pages/authors/01-5Monday/4A-Thornton/Thornton-paper.pdf}}</ref>
+that aims to increases programmer productivity and code performance/scalability while maintaining backward compatibility with current programming tools such as the [[Message Passing Interface|message-passing interface]] and [[Global Arrays]]. The numerical capabilities built upon the parallel tools provide a high-level environment for composing and solving [[Numerical analysis|numerical problems]] in many (1-6+) dimensions. Finally, built upon the numerical tools are new applications with initial focus upon chemistry
+,<ref>{{cite journal|last1=Fosso-Tande|first1=Jacob|last2=Harrison|first2=Robert
+|title= Implicit solvation models in a multiresolution multiwavelet basis
+|journal=Chemical Physics Letters|volume=561-562|page=179-184|year=2013
+|doi=10.1016/j.cplett.2013.01.065|url=http://www.sciencedirect.com/science/article/pii/S000926141300170X}}
+</ref>
+<ref>{{cite journal|last1=Fosso-Tande|first1=Jacob|last2=Harrison|first2=Robert
+|title= Confinement effects of solvation on a molecule physisorbed on a polarizable continuum particle
+|journal=Computational and Theoretical Chemistry|volume=1017|page=22-30|year=2013
+|doi=10.1016/j.comptc.2013.05.006|url=http://www.sciencedirect.com/science/article/pii/S2210271X13001886}}
+</ref>
+, atomic and molecular physics
+,<ref>{{cite journal|last1=Vence|first1=Nicholas|last2=Harrison|first2=Robert|last3=Krstic|first3=Predrag
+|title= Attosecond electron dynamics: A multiresolution approach
+|journal=Physical Review A|volume=85|issue=3|page=0303403|year=2012
+|doi=10.1103/PhysRevA.85.033403|url=http://pra.aps.org/abstract/PRA/v85/i3/e033403}}
+</ref>
+material science, and nuclear structure.  It is [[open source]], has an [[object-oriented]] design, and is designed to be a [[parallel processing]] program for computers with up to millions of cores running already on the [[Cray XT5]] at [[Oak Ridge National Laboratory]] and the [[IBM Blue Gene]] at [[Argonne National Laboratory]].  The small [[matrix multiplication]] (relative to large, [[BLAS]]-optimized matrices) is the primary computational kernel in MADNESS; thus, an efficient implement on modern [[CPUs]] is an ongoing research effort.
+<ref>{{cite journal|last5 = Harrison|first5 = Robert J.|last1=Stock|first1=Kevin|last2=Henretty|first2=Thomas|last3= Murugandi |first3=I.|last4 = Sadayappan|first4=P.|title = Model-Driven SIMD Code Generation for a Multi-resolution Tensor Kernel|journal = Proceedings of the IEEE International Parallel Distributed Processing Symposium (IPDPS)|pages = 1058–1067|year = 2011|doi = 10.1109/IPDPS.2011.101|url = http://dx.doi.org/10.1109/IPDPS.2011.101}}</ref>
+.<ref>{{cite journal|first1=Jaewook|last1=Shin|first2=Mary W.| last2=Hall|first3=Jacqueline|last3=Chame|first4=Chun| last4=Chen|first5=Paul D.|last5=Hovland|title = Autotuning and specialization: Speeding up matrix multiply for small matrices with compiler technology|journal = Proceedings of the Fourth International Workshop on Automatic Performance Tuning|year = 2009|url = http://www-unix.mcs.anl.gov/~jaewook/papers/iwapt09.pdf}}</ref>
+Adapting the irregular computation in MADNESS to heterogeneous platforms is nontrivial due to the size of the kernel, which is too small to be offloaded via compiler directives (e.g. [[OpenACC]]), but has been demonstrated for [[CPU]]&ndash;[[GPU]] systems
+.<ref>{{cite journal|last1=Slavici|first1=Vlad|last2=Varier|first2=Raghu|last3=Cooperman|first3=Gene|last4=Harrison|first4=Robert J.|title = Adapting Irregular Computations to Large CPU-GPU Clusters in the MADNESS Framework|journal = Proceedings of the [[IEEE]] International Conference on Cluster Computing (CLUSTER)|date=September 2012|pages = 1–9|doi = 10.1109/CLUSTER.2012.42|url = http://www.ccs.neu.edu/home/gene/papers/cluster12a.pdf}}</ref>
+Intel has publicly stated that MADNESS is one of the codes running on the [[Intel MIC]] architecture
+<ref>
+{{cite web
+|url=http://software.intel.com/en-us/blogs/2011/11/17/mic-architecture-support-by-software-tools-sc11-wrap-up
+|title= Intel Xeon Phi coprocessor support by software tools
+|author=James Reinders
+|date=20 September 2012}}
+</ref>
+<ref>
+{{cite web
+|url=http://www.theregister.co.uk/2011/11/16/intel_mic_xeon_e5_performance/
+|title= Hot Intel teraflops MIC coprocessor action in a hotel
+|author=Timothy Prickett Morgan
+|date=16 November 2011}}
+</ref>
+but no performance data has been published yet.
+
+MADNESS' chemistry capability includes [[Hartree&ndash;Fock]] and [[density functional theory]] in chemistry
+<ref>{{cite journal|last1 = Harrison|first1 = Robert J.|last2=Fann|first2=George I.|last3=Yanai|first3=Takeshi|last4 = Gan|first4=Zhengting|last5=Beylkin|first5=Gregory|title = Multiresolution quantum chemistry: Basic theory and initial applications|journal = The Journal of Chemical Physics|volume = 121|issue = 23|pages = 11587–11598|year = 2004|doi = 10.1063/1.1791051|url = http://link.aip.org/link/?JCP/121/11587/1|pmid=15634124}}</ref>
+<ref>{{cite journal|last4 = Harrison|first4 = Robert J.|last2=George I.|first2=Fann|last1=Yanai|first1=Takeshi|last3 = Gan|first3=Zhengting|last5=Beylkin|first5=Gregory|title = Multiresolution quantum chemistry: Hartree-Fock exchange|journal = The Journal of Chemical Physics|volume = 121|issue = 14|pages = 6680–6688|year = 2004|doi = 10.1063/1.1790931|url = http://link.aip.org/link/?JCP/121/6680/1}}</ref>
+(including analytic derivatives
+,<ref>{{cite journal|last4 = Harrison|first4 = Robert J.|last2=George I.|first2=Fann|last1=Yanai|first1=Takeshi|last3 = Gan|first3=Zhengting|last5=Beylkin|first5=Gregory|title = Multiresolution quantum chemistry: Analytic derivatives for Hartree--Fock and density functional theory|journal = The Journal of Chemical Physics|volume = 121|issue = 7|pages = 2866–2876|year = 2004|doi = 10.1063/1.1768161|url = http://link.aip.org/link/?JCP/121/2866/1}}</ref> response properties
+<ref>{{cite journal|last1 = Sekino|first1 = Hideo|last2=Maeda|first2=Yasuyuki|last3=Yanai|first3=Takeshi|last4 = Harrison|first4 = Robert J.|title = Basis set limit Hartree--Fock and density functional theory response property evaluation by multiresolution multiwavelet basis|journal = The Journal of Chemical Physics|volume = 129|issue = 3|pages = 034111–034117|year = 2008|doi = 10.1063/1.2955730|url = http://link.aip.org/link/?JCP/129/034111/1|pmid=18647020}}</ref>
+and [[TDDFT|time-dependent density functional theory]] with asymptotically corrected potentials
+<ref>{{cite journal|last1=Yanai|first1=Takeshi|last2 = Harrison|first2 = Robert J.|last3=Handy|first3=Nicholas C.|title = Multiresolution quantum chemistry in multiwavelet bases: time-dependent density functional theory with asymptotically corrected potentials in local density and generalized gradient approximations|journal = Molecular Physics|volume = 103|issue = 2-3|pages = 413–424|year = 2005|doi = 10.1080/00268970412331319236|url = http://www.tandfonline.com/doi/abs/10.1080/00268970412331319236}}</ref>)
+as well as [[Density functional theory|nuclear density functional theory]]<ref>{{cite web|url=http://www.unedf.org/ |title= UNEDF SciDAC Collaboration Universal Nuclear Energy Density Functional}}</ref>
+and
+[[Hartree–Fock method|Hartree–Fock]]&ndash;[[Bogoliubov transformation|Bogoliubov]] theory.
+<ref>{{cite arXiv |first1=J.C.|last1=Pei|first2=G.I.|last2=Fann|first3=R.J.|last3=Harrison|first4=W.|last4=Nazarewicz|first5=J.|last5=Hill|first6=D.|last6=Galindo|first7=J.|last7=Jia |eprint=1204.5254 |title=Coordinate-Space Hartree-Fock-Bogoliubov Solvers for Superfluid Fermi Systems in Large Boxes|class= nucl-th|year=2012|url=http://arxiv.org/abs/1204.5254}}</ref><ref>{{cite journal
+|last1=Pei|first1=J. C.|last2=Stoitsov|first2=M. V.|last3=Fann|first3=G. I.
+|last4=Nazarewicz|first4=W.|last5=Schunck|first5=N.|last6=Xu|first6=F. R.
+|title = Deformed coordinate-space Hartree-Fock-Bogoliubov approach to weakly bound nuclei and large deformations
+|journal = Physical Review C
+|volume = 78
+|issue = 6
+|date=December 2008
+|pages = 064306–064317
+|doi = 10.1103/PhysRevC.78.064306
+|url = http://link.aps.org/doi/10.1103/PhysRevC.78.064306}}
+</ref>
+MADNESS and [[BigDFT]] are the two most widely known codes that perform [[Density functional theory|DFT]] and [[TDDFT]] using wavelets
+.<ref>{{cite journal|first1=Bhaarathi|last1=Natarajan|first2=Luigi|last2=Genovese|first3=Mark E.|last3=Casida|first4=Thierry|last4=Deutsch|first5=Olga N.|last5=Burchak|first6=Christian|last6=Philouze|first7=Maxim Y.|last7=Balakirev|title = Wavelet-based linear-response time-dependent density-functional theory |journal = Chemical Physics|volume = 402 |issue = 0|pages = 29–40|year = 2012|doi = 10.1016/j.chemphys.2012.03.024 |url = http://dx.doi.org/10.1016/j.chemphys.2012.03.024}}</ref>
+Many-body wavefunctions requiring six-dimensional spatial representations are also implemented
+(e.g. MP2<ref>{{cite journal|last1 = Bischoff|first1 = Florian A.|last2 = Harrison|first2 = Robert J.|last3 = Valeev|first3 = Edward F.|title = Computing many-body wave functions with guaranteed precision: The first-order Moller-Plesset wave function for the ground state of helium atom|journal = The Journal of Chemical Physics|volume = 137|issue = 10|pages = 104103–104112|year = 2012|doi = 10.1063/1.4747538|url = http://link.aip.org/link/?JCP/137/104103/1}}</ref>).
+The parallel runtime inside of MADNESS has been used to implement a wide variety of features, including graph optimization
+.<ref>{{cite techreport|last1 = Sullivan|first1=Blair D.|last2=Weerapurage|first2=Dinesh P.|last3=Groer|first3=Christopher S.|title = Parallel Algorithms for Graph Optimization using Tree Decompositions |year = 2012|doi = 10.2172/1042920|url = http://dx.doi.org/10.2172/1042920}}</ref>
+From a mathematical perspective, MADNESS emphasizes rigorous numerical precision without loss of computational performance
+.<ref>{{cite journal|last2 = Fann|first2 = George I.|last1 = Harrison|first1 = Robert J.|title = SPEED and PRECISION in QUANTUM CHEMISTRY|journal = SciDAC Review|volume = 1|issue = 3|pages = 54–65|year = 2007|url = http://www.scidacreview.org/0701/html/chemistry.html}}</ref>  This is useful not only in quantum chemistry and nuclear physics, but also the modeling of [[partial differential equations]]
+.<ref>{{cite journal|last1 = Reuter|first1 = Matthew G.|last3 = Harrison|first3 = Robert J.|last2 = Hill|first2 = Judith C.|title = Solving PDEs in irregular geometries with multiresolution methods I: Embedded Dirichlet boundary conditions|journal = Computer Physics Communications|volume = 183|issue = 1|pages = 1–7|year = 2012|doi = 10.1016/j.cpc.2011.07.001|url = http://www.sciencedirect.com/science/article/pii/S0010465511002396}}</ref>
+
+MADNESS was recognized by the [[R&D 100 Awards]] in 2011.<ref name="rdmag 2011">{{cite news | url=http://www.rdmag.com/award-winners/2011/08/free-framework-scientific-simulation | title=Free framework for scientific simulation | work=[[R&D Magazine]] | date=14 August 2011 | accessdate=November 26, 2012}}</ref><ref>{{cite web|url=http://www.olcf.ornl.gov/2011/06/29/madness-named-rd-100-winner/ |title=MADNESS Named R&D 100 Winner}}</ref>  It is an important code to [[United States Department of Energy|Department of Energy]] supercomputing sites and is being used by both the leadership computing facilities at [[Argonne National Laboratory]]<ref>{{cite web|url=https://www.alcf.anl.gov/projects/accurate-numerical-simulations-chemical-phenomena-involved-energy-production-and-storage/ |title=Accurate Numerical Simulations Of Chemical Phenomena Involved in Energy Production and Storage with MADNESS and MPQC}}</ref>
+and [[Oak Ridge National Laboratory]]<ref>{{cite web|url=http://www.olcf.ornl.gov/wp-content/uploads/2012/05/CrayTechOct2012Bronson2.pdf |title=Application Readiness at ORNL}}</ref> to evaluate the stability and performance of their latest supercomputers.  It has users around the world, including the United States and Japan
+.<ref>{{cite web
+|url=http://www.jics.tennessee.edu/yukina
+|title= Far from home - Japanese graduate student journeys to UT to study computational chemistry}}</ref>
+MADNESS has been a workhorse code for computational chemistry in the DOE [[INCITE]] program
+<ref>{{cite web
+|url=http://www.hpcwire.com/hpcwire/2011-06-01/chemistry_and_materials_simulations_speed_clean_energy_production_and_storage.html
+|title= Chemistry and Materials Simulations Speed Clean Energy Production and Storage
+|date=1 June 2011}}</ref>
+at the [[Oak Ridge Leadership Computing Facility]]
+<ref>{{cite journal
+|first1=A.|last1=Bland|first2=R.|last2=Kendall|first3=D.|last3=Kothe|first4=J.|last4=Rogers|first5=G.|last5=Shipman
+|title = Jaguar: The world’s most powerful computer
+|journal = Proceedings of the Cray User Group Conference
+|year = 2010
+|url = http://www.nccs.gov/wp-content/uploads/2010/01/Bland-Jaguar-Paper.pdf}}</ref>
+and is noted as one of the important codes to run on the [[Cray]] Cascade architecture.<ref>{{cite web
+|url=http://www.greencarcongress.com/2012/11/cascade-20121108.html
+|title= Cray unveils 100 petaflop XC30 supercomputer
+|date= 8 November 2012}}</ref>
+
+==See also==
+{{Portal|Free software}}
+
+* [[List of numerical analysis software]]
+* [[List of quantum chemistry and solid state physics software]]
+
+==References==
+{{reflist|colwidth=30em}}
+
+==External links==
+* [http://code.google.com/p/m-a-d-n-e-s-s/ MADNESS Homepage] on [[Google Code]]
+
+{{DEFAULTSORT:MADNESS}}
+[[Category:Numerical software]]
+[[Category:Parallel computing]]
+[[Category:Mathematical software]]
+[[Category:Free mathematics software]]
+[[Category:Computational chemistry software]]
