@@ -18,11 +18,12 @@
 
 = Building MADNESS =
 
-== Required ==
+== Dependencies ==
+=== Required ===
 * C++ compiler with C++11. Supported compilers:
-** Linux x86_64 GCC 4.8.3+, GCC 4.9.1, Intel 14.x, and Intel 15.x
-** OS X clang 6.x
-** BG/Q GCC 4.7.2, clang 3.5 (maybe?)
+** Linux x86_64 &mdash; GCC 4.8.3+, GCC 4.9.1, Intel 14.x, and Intel 15.x
+** OS X &mdash; clang 6.x
+** BG/Q &mdash; GCC 4.7.2, clang 3.5 (maybe?)
 * MPI-2 or later
 * BLAS and LAPACK
 * GNU Autotools
@@ -30,17 +31,18 @@
 ** automake 1.11 or later
 * git
 
-== Optional ==
-* Eigen 3
+=== Optional ===
 * libxc
 * MADxc
 * TBB
-* Elemental
+* Elemental 0.84 and later
 * Gperftools (recommended on Linux; do not use on OS X)
 * Google Test
 * Doxygen
 * pkg-config
+* Eigen 3 (deprecated)
 
+== Platform Build Instructions ==
 * [[Build on OS X]]
 * [[Build on Ubuntu]]
 * [[Cray XT Info]]
