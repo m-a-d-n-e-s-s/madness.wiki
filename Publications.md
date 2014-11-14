@@ -15,5 +15,6 @@
 ###2006
 ###2005
 ###2004
+-T. Yanai, G. I. Fann, Z. Gan, R. J. Harrison, G. Beylkin. "Multiresolution Quantum Chemistry in Multiwavelet Bases: Hartree–Fock Exchange". [J. Chem. Phys. **121**, pp. 6680-6686](http://scitation.aip.org/content/aip/journal/jcp/121/14/10.1063/1.1790931).
 ###2002
--B. Alpert, G. Beylkin, D. Gines, L. Vozovoi. "Adaptive Solution of Partial Differential Equations in Multiwavelet Bases". [J. Comput. Phys. **182**, pp. 149-190](http://www.sciencedirect.com/science/article/pii/S0021999102971603)
+-B. Alpert, G. Beylkin, D. Gines, L. Vozovoi. "Adaptive Solution of Partial Differential Equations in Multiwavelet Bases". [J. Comput. Phys. **182**, pp. 149-190](http://www.sciencedirect.com/science/article/pii/S0021999102971603).
