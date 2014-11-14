@@ -15,3 +15,5 @@
 ###2006
 ###2005
 ###2004
+###2002
+-B. Alpert, G. Beylkin, D. Gines, L. Vozovoi. "Adaptive Solution of Partial Differential Equations in Multiwavelet Bases". [J. Comput. Phys. **182**, pp. 149-190](http://www.sciencedirect.com/science/article/pii/S0021999102971603)
