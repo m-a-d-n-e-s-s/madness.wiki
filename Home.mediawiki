@@ -1,7 +1,10 @@
 = News and current events =
 
-;11/13/2014 - 11/14/2014 &mdash; MADNESS developers' meeting 
-:The MADNESS developers are meeting at Argonne National Laboratory to discuss the current state of the code and plans for the future.
+;11/13/2014 - 11/14/2014 &mdash; MADNESS developers meeting at Argonne National Laboratory
+:The MADNESS developers are meeting to discuss the current state of the code and plan the upcoming releases v0.10 and v0.11.
+
+;8/7/2014 - 8/8/2014 &mdash; MADNESS developers meeting at Stony Brook University
+:The MADNESS developers are meeting to discuss the current state of the code and plan releases v0.10.
 
 ;5/23/2014 &mdash; MADNESS has new maintainers!
 :The new maintainers (though not new to MADNESS) are:
