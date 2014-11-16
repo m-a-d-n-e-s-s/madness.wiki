@@ -23,12 +23,15 @@
 
 == Dependencies ==
 === Required ===
-* C++ compiler with C++11. Supported compilers:
+* C++ compiler with C++11 support. Supported compilers:
 ** Linux x86_64 &mdash; GCC 4.8.3+, GCC 4.9.1, Intel 14.x, and Intel 15.x
 ** OS X &mdash; clang 6.x
 ** BG/Q &mdash; GCC 4.7.2, clang 3.5 (maybe?)
 * MPI-2 or later
 * BLAS and LAPACK
+* Elemental v0.84 (included in source via submodule)
+* Google Test (included in source)
+** CMake
 * GNU Autotools
 ** autoconf 2.59 or later
 ** automake 1.11 or later
@@ -38,9 +41,7 @@
 * libxc
 * MADxc
 * TBB
-* Elemental 0.84 and later
 * Gperftools (recommended on Linux; do not use on OS X)
-* Google Test
 * Doxygen
 * pkg-config
 * Eigen 3 (deprecated)
