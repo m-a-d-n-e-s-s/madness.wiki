@@ -43,6 +43,14 @@ Minimum = 1 kB<br>
 
 This variable controls the size of send and receive buffers used by MADNESS's active messaging system. The value is assumed to be bytes unless a unit is specified (kB (or KB), MB, or GB).
 
+=== MAD_BACKOFF_US ===
+
+Default = 5 us<br>
+Minimum = 0 us<br>
+Maximum = 100 us<br>
+
+This variable controls the polling frequency in the Remote Message Invocation (RMI) loop.
+
 === MAD_TASKPROFILER_NAME ===
 
 This variable specifies the output file name for MADNESS's task profiler. This name can include the full path. 
