@@ -15,7 +15,7 @@ NOTE: MADNESS will spawn an additional communication thread in each process if t
 
 === MAD_SEND_BUFFERS ===
 
-Default = 32<br>
+Default = 128<br>
 Default on Cray XT = 512<br>
 Minimum = 32<br>
 
