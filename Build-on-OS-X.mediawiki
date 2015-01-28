@@ -2,9 +2,10 @@ Madness on a Mac
 Build MADNESS on Mac OS X
 
 = Software =
+MADNESS is supported on OS X 10.9 (Mavericks) and 10.10 (Yosemite). While it may be possible to build and run MADNESS on earlier versions of OS X, that can change at any time. The main limitation is the availability of a C++11 compliant compiler.
 
 == Required ==
-* Apple Xcode 3.2 or later
+* Apple Command Line Tools
 * MPI-2
 * BLAS and LAPACK (Accelerate included with OS X)
 * GNU Autotools
@@ -24,60 +25,37 @@ Build MADNESS on Mac OS X
 * TBB
 * Elemental
 * Gperftools (not recommended)
-* Google Test
 * Doxygen
-* pkg-config
 
-If you have all of the above software installed, you can skip ahead to the “MADNESS installation” section.
+== Supported Compiler ==
+The following compiles have been tested with MADNESS on OS X and are known to work.
+* Apple's Clang 5.0 (svn 3.3) and later -- Preferred
+* Intel Composer XE 2013 SP1, Update 2 and later
+'''WARNING:''' Do not use GNU GCC compilers that you build yourself, with MacPorts, or with Homebrew. They have significant compatibility issues on Macs. While you may be able to compile MADNESS with these compilers, it may result in strange runtime behavior.
 
-= Installing Xcode =
-== Mavericks and later ==
-# Open Mac App Store
-# Search for and “Buy” Xcode (it is free). Wait for Xcode to finish the download and installation.
-# In Terminal run:
+= Installing Apple Command Line Tools =
+== OS X 10.9 Mavericks and later == 
+In Terminal run:
 <source>
 $ xcode-select --install
 </source>
-
-== Lion and Mountain Lion ==
-# Open Mac App Store
-# Search for and “Buy” Xcode (it is free). Xcode will automatically start downloading and install itself.
-# Open Xcode
-# Go to Xcode->Preferences...
-# Select the Downloads and then the components tab
-# Click “Install” next to “Command Line Tools”
-# Check the “Check for and install updates automatically” box
-
-Note: Command-line tools are automatically installed with Xcode 4.2.x and earlier.
-
-== Xcode Alternative for Lion and later ==
-If you do not want to install Xcode, you may install just Apple's Command-Line Tools package (the same package you would install in Xcode 4.3.x or later). You can download it from the [http://developer.apple.com Apple Developer website]. The only disadvantage to this method is that you must update this software manually.
-
-== Snow Leopard and earlier ==
-# Download Xcode 3.2.6 for Snow Leopard or 3.1.4 for Leopard from [http://developer.apple.com Apple’s Developer website]. You will need to log in with your Apple ID.
-# Open the .dmg file
-# Double click install package
-# Follow the prompts
+== Mountain Lion and earlier ==
+Download and install Command Line Tools from [https://developer.apple.com/downloads/ Apple's Developer web site].
 
 = MacPorts =
 MacPorts is a command-line tool that automates the process of downloading, configuring, installing, and updating open-source software in OS X. Most of the software required by MADNESS is available through MacPorts. To install MacPorts:
-# Download the install package from: http://www.macports.org/
-# Open the downloaded .dmg file.
-# Double click the install package
-# Follow the prompts
+# [https://www.macports.org/install.php Install MacPorts]
 # Once MacPorts is installed, in terminal run:
 <source>
 $ sudo port selfupdate
 </source>
 
-Note: If you are behind a firewall or proxy and having trouble syncing portfiles, you can use the alternate download method described here https://trac.macports.org/wiki/howto/PortTreeTarball.
+Note: If you are behind a firewall or proxy and having trouble syncing portfiles, you can use the alternate download method described [https://trac.macports.org/wiki/howto/PortTreeTarball here].
 
 You can install the remaining software need by MADNESS with MacPorts.
 <source>
-$ sudo port install autoconf automake libtool pkgconfig git eigen3 doxygen mpich-default
+$ sudo port install autoconf automake libtool git eigen3 doxygen mpich
 </source>
-*Note:* Older versions of Xcode included autoconf and automake, but they are very old and do not work correctly with MADNESS. <br>
-*Note:* Gperftools 2.0 does not work correctly on OS X. If you want/need Google Perftools, 1.7 is partially functional. You will need to build it from source. Unless you intend to use the it for profiling purposes, you should not install or use Google Perftools.
 
 = MADNESS Installation =
 
@@ -99,42 +77,20 @@ $ cd build
 
 The configure commands below assume that Google Perftools and Google Test were installed in /opt/local with MacPorts. You need to change the paths for `--with-google-test` to the install paths for these packages. If you did not install one or both of these packages, you need to remove the corresponding options.
 
-=== Lion and later ===
 <source>
 $ ../src/configure \
 --enable-debugging \
 --disable-optimization \
 --enable-warning \
 --disable-optimal \
---with-google-test=/opt/local \
-CC="/usr/bin/clang" \
-CXX="/usr/bin/clang++" \
-CPPFLAGS="-ansi" \
-LDFLAGS="-framework Accelerate -Wl,-no_pie"
+CC=clang \
+CXX=clang++ \
+CXXFLAGS="-std=c++11" \
+LIBS="-framework Accelerate" \
+LDFLAGS="-Wl,-no_pie"
 </source>
-=== Snow Leopard and earlier ===
-<source>
-$ ../src/configure \
---enable-debugging \
---disable-optimization \
---enable-warning \
---disable-optimal \
---with-google-test=/opt/local \
-CC="/usr/bin/gcc" \
-CXX="/usr/bin/g++" \
-CPPFLAGS="-ansi" \
-LDFLAGS="-framework Accelerate"
-</source>
+
 == Build ==
 <source>
 $ make -j
 </source>
-
-= Information about Compiler =
-The following compiles have been tested with MADNESS on OS X and are known to work.
-* Apple's Clang 2.0 (svn 2.9) and later -- Preferred
-* Apple's LLVM GCC 4.2.1 -- deprecated in OS X 10.8, discontinued in OS X 10.9
-* Apple's GCC 4.2.1 -- deprecated in OS X 10.7, discontinued in OS X 10.9
-* LLVM Clang 2.9 and later (same as Apple's version)
-* Intel 11.x and later
-WARNING: Do not use GNU GCC compilers that you build yourself or those provided by MacPorts. They have significant compatibility issues on Macs and may result in strange runtime behavior.
