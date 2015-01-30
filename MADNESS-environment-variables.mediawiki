@@ -23,8 +23,7 @@ This variable controls the number of send buffers used by MADNESS's active messa
 
 === MAD_RECV_BUFFERS ===
 
-Default = 32<br>
-Default on Cray XT = 128<br>
+Default = 128<br>
 Minimum = 32<br>
 
 This variable controls the number of receive buffers used by MADNESS's active messaging system.
