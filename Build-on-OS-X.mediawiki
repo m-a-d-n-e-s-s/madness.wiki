@@ -7,7 +7,7 @@ MADNESS is supported on OS X 10.9 (Mavericks) and 10.10 (Yosemite). While it may
 == Required ==
 * Apple Command Line Tools
 * MPI-2
-* BLAS and LAPACK (Accelerate included with OS X)
+* BLAS and LAPACK (Accelerate framework included with OS X)
 * GNU Autotools
 ** autoconf 2.59 or later
 ** automake 1.11 or later
@@ -19,11 +19,11 @@ MADNESS is supported on OS X 10.9 (Mavericks) and 10.10 (Yosemite). While it may
 ** Homebrew
 
 == Optional ==
-* Eigen 3
 * libxc
 * MADxc
 * TBB
 * Elemental
+* Eigen 3 (deprecated)
 * Gperftools (not recommended)
 * Doxygen
 
@@ -54,7 +54,7 @@ Note: If you are behind a firewall or proxy and having trouble syncing portfiles
 
 You can install the remaining software need by MADNESS with MacPorts.
 <source>
-$ sudo port install autoconf automake libtool git eigen3 doxygen mpich
+$ sudo port install autoconf automake libtool git doxygen mpich
 </source>
 
 = MADNESS Installation =
@@ -73,21 +73,11 @@ $ cd ..
 <source>
 $ mkdir build
 $ cd build
-</source>
-
-The configure commands below assume that Google Perftools and Google Test were installed in /opt/local with MacPorts. You need to change the paths for `--with-google-test` to the install paths for these packages. If you did not install one or both of these packages, you need to remove the corresponding options.
-
-<source>
 $ ../src/configure \
---enable-debugging \
---disable-optimization \
---enable-warning \
---disable-optimal \
-CC=clang \
-CXX=clang++ \
-CXXFLAGS="-std=c++11" \
-LIBS="-framework Accelerate" \
-LDFLAGS="-Wl,-no_pie"
+    CC=/usr/bin/clang \
+    CXX=/usr/bin/clang++ \
+    MPICC=/path/to/mpicc \
+    MPICXX=/path/to/mpicxx
 </source>
 
 == Build ==
