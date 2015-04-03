@@ -19,12 +19,145 @@ make
 = MPI wrapper scripts =
 MADNESS uses MPI_THREAD_MULTIPLE mode. In principle, this should work with the legacy MPI wrapper scripts. However, we have discovered some hangs so we recommend using the non-legacy MPI wrapper scripts instead. This is the default wrapper script on the ALCF Blue Gene/Q.
 
+= Compiling and Running with the Elemental, a parallel dense linear algebra package = 
+Most moldft calculations for a decent size molecule will require the use of Elemental. Presently, Elemental 0.84 is only supported. 
+<source>
+wget http://libelemental.org/pub/releases/Elemental-0.84-p1.tgz 
+</source>
 
-= Clang build Instructions =
+Elemental support can be activated with the following configure flag:
+<source>
+--with-elemental=elemental-0.84_path
+</source>
+
+MADNESS using Elemental MRRR algorithm for solving the Generalized EVP which is part of the LCAO initialization. MRRR algorithm is implemented in an external library which is bundled with Elemental and built by default. MRRR spawns its own set of threads by default which interfere with the MADNESS RT. It is necessary to set the following flag in your job submission script:
+<source>
+--env PMR_NUM_THREADS=1
+</source>
+
+
+== Elemental Build Script and Toolchain for Clang + ESSL == 
+Create a build subdirectory. And execute cmake command inside build.sh:
+<source>
+/soft/buildtools/cmake/current/bin/cmake \
+      -D CMAKE_TOOLCHAIN_FILE=../BGQ-Mira-clang-essl.cmake \
+      -D ELEM_EXAMPLES=ON -D ELEM_TESTS=ON \
+      -D CMAKE_INSTALL_PREFIX=$HOME/public/install/local/elemental-0.84
+</source>
+Where BGQ-Mira-clang-essl.cmake is linked in.
+
+Then run:
+<source>
+make -j 4 && make install
+</source>
+
+BGQ-Mira-clang-essl.cmake Toolchain for no threaded version of Elemental
+<source>
+ #set(CMAKE_SYSTEM_NAME BlueGeneQ-static)
+set(CMAKE_BUILD_TYPE "PureRelease")
+
+set(GCC_ROOT  "/bgsys/drivers/ppcfloor/gnu-linux")
+set(GCC_NAME  "powerpc64-bgq-linux")
+set(CLANG_ROOT "/home/projects/llvm")
+set(CLANG_MPI_ROOT "/home/projects/llvm/mpi/bgclang") 
+ #set(IBMCMP_ROOT "$ENV{IBM_MAIN_DIR}")
+set(IBMCMP_ROOT "/soft/compilers/ibmcmp-feb2014")
+
+set(BLAS_LIB "/soft/libraries/alcf/current/xl/BLAS/lib")
+set(LAPACK_LIB "/soft/libraries/alcf/current/xl/LAPACK/lib")
+set(ESSL_LIB "/soft/libraries/essl/current/essl/5.1/lib64")
+
+set(MPI_ROOT   "/bgsys/drivers/ppcfloor/comm")
+set(PAMI_ROOT  "/bgsys/drivers/ppcfloor/comm/sys")
+set(SPI_ROOT   "/bgsys/drivers/ppcfloor/spi")
+
+ #The serial compilers
+set(CMAKE_C_COMPILER       "${CLANG_ROOT}/wbin/bgclang")
+set(CMAKE_CXX_COMPILER     "${CLANG_ROOT}/wbin/bgclang++11")
+set(CMAKE_Fortran_COMPILER "${GCC_ROOT}/bin/${GCC_NAME}-gfortran")
+
+ #The MPI wrappers for the C and C++ compilers
+set(MPI_C_COMPILER   "${CLANG_MPI_ROOT}/bin/mpiclang")
+set(MPI_CXX_COMPILER "${CLANG_MPI_ROOT}/bin/mpiclang++11")
+
+set(MPI_C_COMPILE_FLAGS    "")
+set(MPI_CXX_COMPILE_FLAGS  "")
+set(MPI_C_INCLUDE_PATH     "${MPI_ROOT}/include")
+set(MPI_CXX_INCLUDE_PATH   "${MPI_ROOT}/include")
+set(MPI_C_LINK_FLAGS       "-L${MPI_ROOT}/lib -L${PAMI_ROOT}/lib -L${SPI_ROOT}/lib")
+set(MPI_CXX_LINK_FLAGS     "${MPI_C_LINK_FLAGS}")
+set(MPI_C_LIBRARIES       "${MPI_C_LINK_FLAGS}   -lmpich-gcc -lopa-gcc -lmpl-gcc -lpami-gcc -lSPI -lSPI_cnk -lrt -lpthread -lstdc++ -lpthread")
+set(MPI_CXX_LIBRARIES     "${MPI_CXX_LINK_FLAGS} -lmpichcxx-gcc ${MPI_C_LIBRARIES}")
+
+
+if(CMAKE_BUILD_TYPE MATCHES PureDebug OR
+   CMAKE_BUILD_TYPE MATCHES HybridDebug)
+  set(CXX_FLAGS "-g")
+else()
+  set(CXX_FLAGS "-O3")
+endif()
+
+ #set(CMAKE_THREAD_LIBS_INIT "-fopenmp")
+ #set(OpenMP_CXX_FLAGS "-fopenmp")
+
+ ##############################################################
+
+ #set the search path for the environment coming with the compiler
+ #and a directory where you can install your own compiled software
+set(CMAKE_FIND_ROOT_PATH
+    /bgsys/drivers/ppcfloor
+    /bgsys/drivers/ppcfloor/gnu-linux/powerpc64-bgq-linux
+    /bgsys/drivers/ppcfloor/comm/xl
+    /bgsys/drivers/ppcfloor/comm/sys
+    /bgsys/drivers/ppcfloor/spi
+)
+
+ #adjust the default behaviour of the FIND_XXX() commands:
+ #search headers and libraries in the target environment, search
+ #programs in the host environment
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+ ##############################################################
+
+set(XLF_LIB "${IBMCMP_ROOT}/xlf/bg/14.1/bglib64")
+set(XLSMP_LIB "${IBMCMP_ROOT}/xlsmp/bg/3.1/bglib64")
+if(CMAKE_BUILD_TYPE MATCHES PureDebug OR
+   CMAKE_BUILD_TYPE MATCHES PureRelease)
+  set(MATH_LIBS "-L${ESSL_LIB} -lesslbg -L${LAPACK_LIB} -llapack -L${ESSL_LIB} -lesslbg -L${XLF_LIB} -lxlf90_r -L${XLSMP_LIB} -lxlomp_ser -lxlopt -lxlfmath -lxl -lpthread -ldl -Wl,--allow-multiple-definition")
+else()
+  set(MATH_LIBS "-L${ESSL_LIB} -lesslsmpbg -L${LAPACK_LIB} -llapack -L${ESSL_LIB} -lesslsmpbg -L${XLF_LIB} -lxlf90_r -L${XLSMP_LIB} -lxlsmp -lxlopt -lxlfmath -lxl -lpthread -ldl -Wl,--allow-multiple-definition")
+endif()
+
+</source>
+
+== Elemental Build Script and Toolchain for GCC 4.7.2 + ESSL == 
+Both the build script and the toolchain are similar to the case of clang + ESSL. So we only provide the differences here. Because there are no compiler wrappers for GCC 4.7.2, you will need to use the existing GCC 4.4.7 MPI wrapper scripts and override the underlying GCC compilers. This what the first two lines of this batch script below accomplish. Be aware that the absolute path to the GCC 4.7.2 compilers has been known to change with new efixes and driver upgrades. 
+
+For the build.sh:
+<source>
+#!/bin/sh -x
+export MPICH_CXX="/bgsys/drivers/toolchain/V1R2M2-4.7.2/gnu-linux-4.7.2-efix014/bin/powerpc64-bgq-linux-g++"
+export MPICH_CC="/bgsys/drivers/toolchain/V1R2M2-4.7.2/gnu-linux-4.7.2-efix014/bin/powerpc64-bgq-linux-gcc"
+/soft/buildtools/cmake/current/bin/cmake \
+      -D CMAKE_TOOLCHAIN_FILE=../BGQ-Mira-gnu-essl.cmake \
+      -D ELEM_EXAMPLES=ON -D ELEM_TESTS=ON \
+      -D CMAKE_INSTALL_PREFIX=$HOME/public/install/local/elemental-0.84
+</source>
+
+The difference in the BGQ-Mira-gnu-essl.cmake is shown below:
+<source>
+set(CMAKE_C_COMPILER        ${MPI_ROOT}/bin/mpicc)
+set(CMAKE_CXX_COMPILER      ${MPI_ROOT}/bin/mpicxx)
+set(CMAKE_Fortran_COMPILER  ${MPI_ROOT}/bin/mpif77)
+</source>
+
+= Building MADNESS =
+
+== Clang Build Instructions ==
 
 Environmental variables tested in Cetus, Vesta, and Mira.
-
-See instruction on HOWTO install Elemental 0.84 here link.
 
 Your ~/.soft file must have:
 <source>
@@ -56,7 +189,6 @@ export CXXFLAGS="${CPPFLAGS} -O2 -std=c++0x "
 export CFLAGS="-O2"
 export FFLAGS="-O2"
 
-
 export CLANG_ROOT=/home/projects/llvm
 export CLANG_MPI_ROOT=/home/projects/llvm/mpi/bgclang
 
@@ -77,8 +209,15 @@ export MPICXX=${CLANG_MPI_ROOT}/bin/mpiclang++11
    --with-fortran-int32 
 </source>
 
-= GCC 4.7.2 build Instructions =
-You cannot compile MADNESS with the default version of GCC (4.4.7) because it lacks sufficient C++11 support. Because there are no compiler wrappers for GCC 4.7.2, you will need to use the existing GCC 4.4.7 MPI wrapper scripts and override the underlying compilers. This what the first two lines of this batch script accomplish.
+== GCC 4.7.2 Build Instructions ==
+At minimum you will need a recent version of the XL compiler and the non-legacy MPI GCC 4.7.2 wrapper scripts in your ~/.soft:
+<source>
+@ibm-compilers-2014-05
+@remove @ibm-compilers-default
++mpiwrapper-gcc
+</source>
+
+Because there are no compiler wrappers for GCC 4.7.2, you will need to use the existing GCC 4.4.7 MPI wrapper scripts and override the underlying GCC compilers. This what the first two lines of this batch script below accomplish. Be aware that the absolute path to the GCC 4.7.2 compilers has been known to change with new efixes and driver upgrades. 
 
 <source>
 !/bin/bash
@@ -97,7 +236,7 @@ export LIBS="${LIBS} -L${XL_TOP}/xlsmp/bg/3.1/bglib64 -lxlsmp "
 
 export NOMALLOC="-fno-builtin-malloc -fno-builtin-calloc -fno-builtin-realloc -fno-builtin-free"
 
-# default
+ #default
 export CXXFLAGS="-mcpu=a2 -O3 -std=c++11 ${NOMALLOC}"
 export CFLAGS="-mcpu=a2 -O3 ${NOMALLOC}"
 export FFLAGS="-mcpu=a2 -O3"
@@ -106,7 +245,6 @@ export MPICC=mpicc
 export MPICXX=mpicxx
 export CC=mpicc
 export CXX=mpicxx
-#export F77=bgxlf90_r 
 export F77=mpif77
 TBB_HOME=tbb43_20150316oss
 ../madness-git-naromero/configure \
@@ -126,117 +264,7 @@ TBB_HOME=tbb43_20150316oss
 
 </source>
 
-= Running with the Elemental, a parallel dense linear algebra package = 
 
-Elemental 0.84 is only supported. Elemental support can be activated with the following configure flag:
-<source>
---with-elemental=elemental-0.84_path
-</source>
-
-MADNESS using Elemental MRRR algorithm for solving the Generalized EVP which is part of the LCAO initialization. MRRR algorithm is implemented in an external library which is bundled with Elemental and built by default. MRRR spawns its own set of threads by default which interfere with the MADNESS RT. It is necessary to set the following flag in your job submission script:
-<source>
---env PMR_NUM_THREADS=1
-</source>
-
-
-= Elemental Build Script and Toolchain for Clang + ESSL = 
-Source for Elemental
-http://libelemental.org/pub/releases/Elemental-0.84-p1.tgz 
-
-Create a build subdirectory. And execute cmake command inside as:
-build.sh:
-<source>
-/soft/buildtools/cmake/current/bin/cmake \
-      -D CMAKE_TOOLCHAIN_FILE=../BGQ-Mira-clang-essl.cmake \
-      -D ELEM_EXAMPLES=ON -D ELEM_TESTS=ON \
-      -D CMAKE_INSTALL_PREFIX=$HOME/public/install/local/elemental-0.84
-</source>
-Where BGQ-Mira-clang-essl.cmake is link.
-Then run:
-<source>
-make -j 4 && make install
-</source>
-
-BGQ-Mira-clang-essl.cmake Toolchain for no threaded version of Elemental
-<source>
- #set(CMAKE_SYSTEM_NAME BlueGeneQ-static)
-set(CMAKE_BUILD_TYPE "PureRelease")
-
-set(GCC_ROOT  "/bgsys/drivers/ppcfloor/gnu-linux")
-set(GCC_NAME  "powerpc64-bgq-linux")
-set(CLANG_ROOT "/home/projects/llvm")
-set(CLANG_MPI_ROOT "/home/projects/llvm/mpi/bgclang")
- #set(IBMCMP_ROOT "$ENV{IBM_MAIN_DIR}")
-set(IBMCMP_ROOT "/soft/compilers/ibmcmp-feb2014")
-
-set(BLAS_LIB "/soft/libraries/alcf/current/xl/BLAS/lib")
-set(LAPACK_LIB "/soft/libraries/alcf/current/xl/LAPACK/lib")
-set(ESSL_LIB "/soft/libraries/essl/current/essl/5.1/lib64")
-
-set(MPI_ROOT   "/bgsys/drivers/ppcfloor/comm")
-set(PAMI_ROOT  "/bgsys/drivers/ppcfloor/comm/sys")
-set(SPI_ROOT   "/bgsys/drivers/ppcfloor/spi")
-
-#The serial compilers
-set(CMAKE_C_COMPILER       "${CLANG_ROOT}/wbin/bgclang")
-set(CMAKE_CXX_COMPILER     "${CLANG_ROOT}/wbin/bgclang++11")
-set(CMAKE_Fortran_COMPILER "${GCC_ROOT}/bin/${GCC_NAME}-gfortran")
-
-#The MPI wrappers for the C and C++ compilers
-set(MPI_C_COMPILER   "${CLANG_MPI_ROOT}/bin/mpiclang")
-set(MPI_CXX_COMPILER "${CLANG_MPI_ROOT}/bin/mpiclang++11")
-
-set(MPI_C_COMPILE_FLAGS    "")
-set(MPI_CXX_COMPILE_FLAGS  "")
-set(MPI_C_INCLUDE_PATH     "${MPI_ROOT}/include")
-set(MPI_CXX_INCLUDE_PATH   "${MPI_ROOT}/include")
-set(MPI_C_LINK_FLAGS       "-L${MPI_ROOT}/lib -L${PAMI_ROOT}/lib -L${SPI_ROOT}/lib")
-set(MPI_CXX_LINK_FLAGS     "${MPI_C_LINK_FLAGS}")
-set(MPI_C_LIBRARIES       "${MPI_C_LINK_FLAGS}   -lmpich-gcc -lopa-gcc -lmpl-gcc -lpami-gcc -lSPI -lSPI_cnk -lrt -lpthread -lstdc++ -lpthread")
-set(MPI_CXX_LIBRARIES     "${MPI_CXX_LINK_FLAGS} -lmpichcxx-gcc ${MPI_C_LIBRARIES}")
-
-
-if(CMAKE_BUILD_TYPE MATCHES PureDebug OR
-   CMAKE_BUILD_TYPE MATCHES HybridDebug)
-  set(CXX_FLAGS "-g")
-else()
-  set(CXX_FLAGS "-O3")
-endif()
-
-#set(CMAKE_THREAD_LIBS_INIT "-fopenmp")
-#set(OpenMP_CXX_FLAGS "-fopenmp")
-
-##############################################################
-
-#set the search path for the environment coming with the compiler
-#and a directory where you can install your own compiled software
-set(CMAKE_FIND_ROOT_PATH
-    /bgsys/drivers/ppcfloor
-    /bgsys/drivers/ppcfloor/gnu-linux/powerpc64-bgq-linux
-    /bgsys/drivers/ppcfloor/comm/xl
-    /bgsys/drivers/ppcfloor/comm/sys
-    /bgsys/drivers/ppcfloor/spi
-)
-
-#adjust the default behaviour of the FIND_XXX() commands:
-#search headers and libraries in the target environment, search
-#programs in the host environment
-set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
-set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
-set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
-
-##############################################################
-
-set(XLF_LIB "${IBMCMP_ROOT}/xlf/bg/14.1/bglib64")
-set(XLSMP_LIB "${IBMCMP_ROOT}/xlsmp/bg/3.1/bglib64")
-if(CMAKE_BUILD_TYPE MATCHES PureDebug OR
-   CMAKE_BUILD_TYPE MATCHES PureRelease)
-  set(MATH_LIBS "-L${ESSL_LIB} -lesslbg -L${LAPACK_LIB} -llapack -L${ESSL_LIB} -lesslbg -L${XLF_LIB} -lxlf90_r -L${XLSMP_LIB} -lxlomp_ser -lxlopt -lxlfmath -lxl -lpthread -ldl -Wl,--allow-multiple-definition")
-else()
-  set(MATH_LIBS "-L${ESSL_LIB} -lesslsmpbg -L${LAPACK_LIB} -llapack -L${ESSL_LIB} -lesslsmpbg -L${XLF_LIB} -lxlf90_r -L${XLSMP_LIB} -lxlsmp -lxlopt -lxlfmath -lxl -lpthread -ldl -Wl,--allow-multiple-definition")
-endif()
-
-</source>
 
 
 = Running with Intel TBB =
