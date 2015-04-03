@@ -134,12 +134,12 @@ set(MPI_ROOT   "/bgsys/drivers/ppcfloor/comm")
 set(PAMI_ROOT  "/bgsys/drivers/ppcfloor/comm/sys")
 set(SPI_ROOT   "/bgsys/drivers/ppcfloor/spi")
 
-# The serial compilers
+#The serial compilers
 set(CMAKE_C_COMPILER       "${CLANG_ROOT}/wbin/bgclang")
 set(CMAKE_CXX_COMPILER     "${CLANG_ROOT}/wbin/bgclang++11")
 set(CMAKE_Fortran_COMPILER "${GCC_ROOT}/bin/${GCC_NAME}-gfortran")
 
-# The MPI wrappers for the C and C++ compilers
+#The MPI wrappers for the C and C++ compilers
 set(MPI_C_COMPILER   "${CLANG_MPI_ROOT}/bin/mpiclang")
 set(MPI_CXX_COMPILER "${CLANG_MPI_ROOT}/bin/mpiclang++11")
 
@@ -165,8 +165,8 @@ endif()
 
 ##############################################################
 
-# set the search path for the environment coming with the compiler
-# and a directory where you can install your own compiled software
+#set the search path for the environment coming with the compiler
+#and a directory where you can install your own compiled software
 set(CMAKE_FIND_ROOT_PATH
     /bgsys/drivers/ppcfloor
     /bgsys/drivers/ppcfloor/gnu-linux/powerpc64-bgq-linux
@@ -175,9 +175,9 @@ set(CMAKE_FIND_ROOT_PATH
     /bgsys/drivers/ppcfloor/spi
 )
 
-# adjust the default behaviour of the FIND_XXX() commands:
-# search headers and libraries in the target environment, search
-# programs in the host environment
+#adjust the default behaviour of the FIND_XXX() commands:
+#search headers and libraries in the target environment, search
+#programs in the host environment
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
