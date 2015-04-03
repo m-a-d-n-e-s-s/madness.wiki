@@ -5,6 +5,8 @@ Add the Intel compiler to your $USER/.soft environment
 
 <source>
 +intel
++gcc-4.7.3
++cmake-2.8.12
 +totalview-8.10.0-1
 @default
 </source>
@@ -13,7 +15,7 @@ Additionally, add the Intel XE Composer 2013 to your environment. $USER/.cshrc
 <source>
 if ( $?prompt ) then
 #intel inspector
-source /soft/com/packages/intel/13/update3/inspector_xe_2013/inspxe-vars.csh
+source /soft/com/packages/intel/13/146/inspector_xe_2013/inspxe-vars.csh
 </source>
 
 = MPICH =
@@ -24,7 +26,7 @@ Download MPICH2 1.5, and compile with Intel or GNU compiler
 <source>
 #./configure CC=icc CXX=icpc F77=ifort FC=ifort \
 ./configure CC=gcc CXX=g++ F77=gfortran FC=gfortran \
-    --prefix=/sandbox/naromero/mpich2-1.5-gcc \
+    --prefix=/homes/naromero/mpich2-1.5-GCC4.7.3 \
     --with-thread-package=posix \
     --enable-g=all \
     --enable-cxx \
@@ -38,37 +40,23 @@ make -j 6
 </source>
 
 = MADNESS source =
-You will need to download the source from the SVN repository, and generate the configure script input files. You will need to have Subversion, Autoconf, Automake, and Libtool installed for this step.
-
-==== Checkout Source ====
-<source>
-$ svn checkout http://m-a-d-n-e-s-s.googlecode.com/svn/trunk/ madness
-</source>
-or, if you have write access to the repository
-<source>
-$ svn checkout https://m-a-d-n-e-s-s.googlecode.com/svn/trunk/ madness --username username@gmail.com
-</source>
+You will need to download the source from the Github.
 
 ==== Generate Configure Scripts ====
 <source>
 $ cd madness
-$ aclocal -I./config
-$ autoconf
-$ autoheader
-$ automake --add-missing
+$ autogen.sh
 </source>
 
-= MADNESS with GCC 4.6.3 =
+= MADNESS with GCC 4.7.3 =
 Here is an example build script that works:
 <source>
 #!/bin/bash -x
 export LANG=C
 
-export INTELROOT=/soft/com/packages/intel/13/update3
+export INTELROOT=/soft/com/packages/intel/13/146
 export MKLROOT=${INTELROOT}/mkl
-export LIBS="-Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLR
-OOT}/lib/intel64/libmkl_sequential.a ${MKLROOT}/lib/intel64/libmkl_core.a -Wl,--
-end-group ${INTELROOT}/lib/intel64/libifcore.a"
+export LIBS="-Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/libmkl_sequential.a ${MKLROOT}/lib/intel64/libmkl_core.a -Wl,--end-group ${INTELROOT}/lib/intel64/libifcore.a"
 export LIBS="${LIBS} -lpthread -lm -ldl"
 export CPPFLAGS="-I." 
 export CXXFLAGS="${CPPFLAGS} -O2"
@@ -118,7 +106,7 @@ export F77=mpif77
    --enable-optimization=no \
    --enable-warning=Intel \
    --with-fortran-int32 \
-   --with-google-test=/sandbox/naromero/gtest-1.6.0-ICC13.0.1
+   --with-google-test=/homes/naromero/gtest-1.6.0-ICC13.0.1
 </source>
 
 All tests are passing, but you need the latest version of the compiler.
@@ -135,7 +123,7 @@ Tested with Intel 13 compiler, will probably work with GCC as well.
 <source>
 set(CMAKE_SYSTEM_NAME MCSGreenBuildLinux-static)
 
-set(MKLROOT "/soft/com/packages/intel/13/update3/mkl")
+set(MKLROOT "/soft/com/packages/intel/13/146/mkl")
 
 &#35; The serial compilers                                                                              
 set(CMAKE_C_COMPILER        mpicc)
@@ -166,5 +154,5 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
 set(MATH_LIBS "-Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/\
 libmkl_sequential.a ${MKLROOT}/lib/intel64/libmkl_core.a -Wl,--end-group -lm")
-set(IFCORE_LIB "/soft/com/packages/intel/13/update3/lib/intel64/libifcore.a")
+set(IFCORE_LIB "/soft/com/packages/intel/13/146/lib/intel64/libifcore.a")
 </source>
