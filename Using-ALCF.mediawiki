@@ -15,76 +15,9 @@ setenv TARGET BGQ)
 make
 </source>
 
-= Blue Gene/Q =
+= MPI wrapper scripts =
+MADNESS uses MPI_THREAD_MULTIPLE mode. In principle, this should work with the legacy MPI wrapper scripts. However, we have discovered some hangs so we recommend using the non-legacy MPI wrapper scripts instead. This is the default wrapper script on the ALCF Blue Gene/Q.
 
-MADNESS with Elemental enable hangs using the non-legacy MPI wrapper scripts, so please use the legacy MPI wrapper scripts until this issue is resolved
-
-== IBM XL v. 12 ==
-Presently working but requires V1R1M2 or later driver. May 2012 or later PTF of IBM XL C/C++ for Blue Gene, V12.1 is required.
-
-You should always use the latest version of the IBM compilers, which must be set in Softenv (at ALCF - other sites might use modules, etc.) to ensure a consistent compiler toolchain.  You can put e.g. <tt>@ibm-compilers-nov2012</tt> in <tt>~/.soft</tt> or do <tt>soft add @ibm-compilers-nov2012</tt> from the command line.  When newer compilers are available at ALCF, replace <tt>nov2012</tt> as appropriate.
-
-<source>
-#!/bin/bash -x
-
-export LANG=C
-
-export XL_TOP="${IBM_MAIN_DIR}"
-
-export LIBS="${LIBS} -L/soft/libraries/alcf/current/xl/LAPACK/lib -llapack"
-export LIBS="${LIBS} -L/home/naromero/madness-gcc-trunk/src/lib/tensor/new_mtxmq/bests -lMADMTXM"
-export LIBS="${LIBS} -L/soft/libraries/essl/current/lib64 -lesslbg"
-export LIBS="${LIBS} -L${XL_TOP}/xlmass/bg/7.3/bglib64 -lmass"
-export LIBS="${LIBS} -L${XL_TOP}/xlf/bg/14.1/bglib64 -lxlf90_r -lxlopt -lxl"
-export LIBS="${LIBS} -L${XL_TOP}/xlsmp/bg/3.1/bglib64 -lxlsmp "
-
-&#35; this should not be necessary any more but there is no hard in including it
-export CPPFLAGS="-D__bgq__"
-
-export CXXFLAGS="${CPPFLAGS} -O2 -qdebug=IgnoreCvOnTopOfFunctionTypes" 
-export CFLAGS=" -O2"
-export FFLAGS=" -O2"
-
-export MPICC=mpixlc_r 
-export MPICXX=mpixlcxx_r 
-export CC=mpixlc_r 
-export CXX=mpixlcxx_r 
-&#35;export F77=bgxlf90_r 
-export F77=mpixlf77_r
-
-./configure \
-   --with-google-test=/home/naromero/gtest-1.6.0-XLMAY2012 \
-   --enable-debugging=yes \
-   --enable-optimal=no \
-   --enable-optimization=no \
-   --enable-warning=IBM \
-   --host=powerpc64-bgq-linux \
-   --with-fortran-int32
-</source>
-
-It is possible to use the XL built-in TR1(which is actually the TR1 from GCC
-4.4.6) instead of the MADNESS TR1 implementation, but it requires the use of an interim fix as well as an additional compiler flag. I recommend going thise route.
-
-<source>
-export CXXFLAGS="${CPPFLAGS} -O2 -qdebug=IgnoreCvOnTopOfFunctionTypes -qlanglvl=variadictemplates -qpath=C:<path_to_interimfix>/MADNESS_MPQC_esp/interimfix/130214/exe"
-</source>
-
-where <path_to_interimfix> is 
-
-<source>
-/gpfs/vesta_scratch/projects
-</source>
-on Vesta and
-
-<source>
-/projects
-</source>
-on Cetus and Mira.
-
-=== Notes ===
-
-* MADNESS compiled with XL occasionally gives NAN.
-* MADNESS with Elemental support cannot be linked by XL. PMR filed.
 
 == Clang build Instructions ==
 
