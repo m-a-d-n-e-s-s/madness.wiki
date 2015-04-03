@@ -111,7 +111,7 @@ build.sh:
 Where BGQ-Mira-clang-essl.cmake is link.
 Then run:
 <source>
-make -j4 && make install
+make -j 4 && make install
 </source>
 
 BGQ-Mira-clang-essl.cmake Toolchain for no threaded version of Elemental
