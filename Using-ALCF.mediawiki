@@ -77,11 +77,54 @@ export MPICXX=${CLANG_MPI_ROOT}/bin/mpiclang++11
    --with-fortran-int32 
 </source>
 
-= GCC build Instructions =
+= GCC 4.7.2 build Instructions =
+You cannot compile MADNESS with the default version of GCC (4.4.7) because it lacks sufficient C++11 support. Because there are no compiler wrappers for GCC 4.7.2, you will need to use the existing GCC 4.4.7 MPI wrapper scripts and override the underlying compilers. This what the first two lines of this batch script accomplish.
 
-Environmental variables tested in Cetus, Vesta, and Mira.
+<source>
+!/bin/bash
+export MPICH_CXX="/bgsys/drivers/toolchain/V1R2M2-4.7.2/gnu-linux-4.7.2-efix014/bin/powerpc64-bgq-linux-g++"
+export MPICH_CC="/bgsys/drivers/toolchain/V1R2M2-4.7.2/gnu-linux-4.7.2-efix014/bin/powerpc64-bgq-linux-gcc"
+export LANG=C
 
-Incomplete, MADNESS support only GCC/GNU 4.8.3
+export XL_TOP="${IBM_MAIN_DIR}"
+
+export LIBS="${LIBS} -L/soft/libraries/alcf/current/xl/LAPACK/lib -llapack"
+export LIBS="${LIBS} -L/home/naromero/madness-git-naromero/src/lib/tensor/new_mtxmq/bests -lMADMTXM"
+export LIBS="${LIBS} -L/soft/libraries/essl/5.1.1-1/lib64 -lesslbg"
+export LIBS="${LIBS} -L${XL_TOP}/xlmass/bg/7.3/bglib64 -lmass"
+export LIBS="${LIBS} -L${XL_TOP}/xlf/bg/14.1/bglib64 -lxlf90_r -lxlopt -lxl -ldl"
+export LIBS="${LIBS} -L${XL_TOP}/xlsmp/bg/3.1/bglib64 -lxlsmp "
+
+export NOMALLOC="-fno-builtin-malloc -fno-builtin-calloc -fno-builtin-realloc -fno-builtin-free"
+
+# default
+export CXXFLAGS="-mcpu=a2 -O3 -std=c++11 ${NOMALLOC}"
+export CFLAGS="-mcpu=a2 -O3 ${NOMALLOC}"
+export FFLAGS="-mcpu=a2 -O3"
+
+export MPICC=mpicc
+export MPICXX=mpicxx
+export CC=mpicc
+export CXX=mpicxx
+#export F77=bgxlf90_r 
+export F77=mpif77
+TBB_HOME=tbb43_20150316oss
+../madness-git-naromero/configure \
+   --with-google-test=/home/naromero/gtest-1.6.0-GCC4.7.2 \
+   --enable-debugging=yes \
+   --enable-optimal=no \
+   --enable-optimization=no \
+   --enable-warning=GNU \
+   --host=powerpc64-bgq-linux \
+   --with-fortran-int32 \
+   --with-libxc="/home/naromero/libxc-2.0.x/bin" \
+   --with-elemental=/home/naromero/elemental-0.84-gcc \
+   --with-google-perf=/home/naromero/gperftools-2.2.1 \
+   --with-tbb=yes \
+   --with-tbb-lib=/home/naromero/${TBB_HOME}/build/linux_bg_gcc_4.7.2_release \
+   --with-tbb-include=/home/naromero/${TBB_HOME}/include 
+
+</source>
 
 = Running with the Elemental, a parallel dense linear algebra package = 
 
@@ -194,6 +237,7 @@ else()
 endif()
 
 </source>
+
 
 = Running with Intel TBB =
 This is now robustly tested. Please report any errors to the MADNESS mailing list.
