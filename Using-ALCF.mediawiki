@@ -159,14 +159,14 @@ make -j 4 && make install
 
 BGQ-Mira-clang-essl.cmake Toolchain for no threaded version of Elemental
 <source>
-#set(CMAKE_SYSTEM_NAME BlueGeneQ-static)
+ #set(CMAKE_SYSTEM_NAME BlueGeneQ-static)
 set(CMAKE_BUILD_TYPE "PureRelease")
 
 set(GCC_ROOT  "/bgsys/drivers/ppcfloor/gnu-linux")
 set(GCC_NAME  "powerpc64-bgq-linux")
 set(CLANG_ROOT "/home/projects/llvm")
 set(CLANG_MPI_ROOT "/home/projects/llvm/mpi/bgclang")
-#set(IBMCMP_ROOT "$ENV{IBM_MAIN_DIR}")
+ #set(IBMCMP_ROOT "$ENV{IBM_MAIN_DIR}")
 set(IBMCMP_ROOT "/soft/compilers/ibmcmp-feb2014")
 
 set(BLAS_LIB "/soft/libraries/alcf/current/xl/BLAS/lib")
