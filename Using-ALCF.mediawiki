@@ -1,5 +1,6 @@
 = Links =
 
+Helpful Blue Gene/Q web sites:
 * [http://www.alcf.anl.gov/resource-guides ALCF Documentation]
 * [http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.infocenter.doc/infocenter.html IBM library documentation]
 * [http://www.pdc.kth.se/resources/computers/bluegene Documentation] at Swedish Royal Institute of Technology
@@ -19,7 +20,7 @@ make
 MADNESS uses MPI_THREAD_MULTIPLE mode. In principle, this should work with the legacy MPI wrapper scripts. However, we have discovered some hangs so we recommend using the non-legacy MPI wrapper scripts instead. This is the default wrapper script on the ALCF Blue Gene/Q.
 
 
-== Clang build Instructions ==
+= Clang build Instructions =
 
 Environmental variables tested in Cetus, Vesta, and Mira.
 
@@ -76,13 +77,13 @@ export MPICXX=${CLANG_MPI_ROOT}/bin/mpiclang++11
    --with-fortran-int32 
 </source>
 
-== GCC build Instructions ==
+= GCC build Instructions =
 
 Environmental variables tested in Cetus, Vesta, and Mira.
 
 Incomplete, MADNESS support only GCC/GNU 4.8.3
 
-== Running with the Elemental, a parallel dense linear algebra package == 
+= Running with the Elemental, a parallel dense linear algebra package = 
 
 Elemental 0.84 is only supported. Elemental support can be activated with the following configure flag:
 <source>
@@ -95,7 +96,7 @@ MADNESS using Elemental MRRR algorithm for solving the Generalized EVP which is 
 </source>
 
 
-=== Elemental Build Script and Toolchain for Clang + ESSL === 
+= Elemental Build Script and Toolchain for Clang + ESSL = 
 Source for Elemental
 http://libelemental.org/pub/releases/Elemental-0.84-p1.tgz 
 
@@ -195,12 +196,14 @@ endif()
 </source>
 
 = Running with Intel TBB =
-This is not well tested at all, but preliminary findings indicate that it probably works.
+This is now robustly tested. Please report any errors to the MADNESS mailing list.
 
-Obtain BG version of Intel TBB from the ANL repo:
+You will need Intel TBB 4.3 Update 4:
 <source>
-svn co https://repo.anl-external.org/repos/BlueTBB/tbb41_20130314oss tbb41_20130314oss
+wget --no-check-certificate https://www.threadingbuildingblocks.org/sites/default/files/software_releases/source/tbb43_20150316oss_src.tgz
 </source>
+
+Older version will not compile 'out of the box'.
 
 Build it:
 <source>
@@ -214,7 +217,4 @@ Append the following configure options:
    --with-tbb-lib=/home/naromero/tbb41_20130314oss/build/linux_bg_gcc_cc4.4.6_libc2.12_kernel2.6.32_debug
 </source>
 
-Build as you would normally. You will need to add the following flag to run due to some limitation in the BG version of Intel TBB:
-<source>
-__TBB_DEFAULT_NUM_THREADS=1
-</source>
+Build as you would normally. Note that you will be limited to running on 1 rank per node (c1 mode).
