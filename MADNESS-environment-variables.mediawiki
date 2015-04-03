@@ -58,4 +58,4 @@ NOTE: It is only used if MADNESS was configured with the task profiler enabled.
 
 === MRA_DATA_DIR ===
 
-This variable specifies the MRA data directory. TODO: Add additional details.
+This variable specifies the MRA data directory. A default value for this directory is set at compile time.
