@@ -1,13 +1,13 @@
 = News and current events =
 
-* __ May 20-22, 2015: MADNESS developers meeting at Virginia Tech __
+* __May 20-22, 2015: MADNESS developers meeting at Virginia Tech__
 The MADNESS developers met in Blacksburg, VA to discuss the current progress and solve pressing issues. Technical
 work during the meeting focused on task runtime issues, performance tuning, C++11 transition, and documentation.
 
-* __ Nov 13-14, 2014: MADNESS developers meeting at Argonne National Laboratory __
+* __Nov 13-14, 2014: MADNESS developers meeting at Argonne National Laboratory__
 The MADNESS developers are meeting to discuss the current state of the code and plan the upcoming releases v0.10 and v0.11.
 
-* __ Aug 7-8, 2014: MADNESS developers meeting at Stony Brook University __
+* __Aug 7-8, 2014: MADNESS developers meeting at Stony Brook University__
 The MADNESS developers are meeting to discuss the current state of the code and plan releases v0.10.
 
 Older items are in [[news archive]].
