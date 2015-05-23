@@ -4,6 +4,8 @@ MADNESS has several runtime environment variables that affect the behavior of th
 
 = Environment Variables =
 
+== MADNESS runtime ==
+
 === MAD_NUM_THREADS ===
 
 Default = The number of CPU cores (or hardware threads)<br>
@@ -56,6 +58,15 @@ This variable specifies the output file name for MADNESS's task profiler. This n
 
 NOTE: It is only used if MADNESS was configured with the task profiler enabled.
 
+== MADNESS numerical layer ==
+
 === MRA_DATA_DIR ===
 
 This variable specifies the MRA data directory. A default value for this directory is set at compile time.
+
+== MADNESS chemistry applications ==
+
+=== MRA_CHEMDATA_DIR ===
+
+This variable specifies the MRA chemistry data directory (e.g. Gaussian atomic densities). A default value for this directory is set at compile time.
+
