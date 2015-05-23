@@ -1,5 +1,8 @@
 = News and current events =
 
+;05/20/2014 - 05/22/2014 &mdash; MADNESS developers meeting at Virginia Tech
+:The MADNESS developers met in Blacksburg, VA to discuss the current progress and solve pressing issues. Technical work during the meeting focused on task runtime issues, performance tuning, C++11 transition, and documentation.
+
 ;11/13/2014 - 11/14/2014 &mdash; MADNESS developers meeting at Argonne National Laboratory
 :The MADNESS developers are meeting to discuss the current state of the code and plan the upcoming releases v0.10 and v0.11.
 
