@@ -1,26 +1,16 @@
 = News and current events =
 
-;05/20/2014 - 05/22/2014 &mdash; MADNESS developers meeting at Virginia Tech
-:The MADNESS developers met in Blacksburg, VA to discuss the current progress and solve pressing issues. Technical work during the meeting focused on task runtime issues, performance tuning, C++11 transition, and documentation.
+* __ May 20-22, 2015: MADNESS developers meeting at Virginia Tech __
+The MADNESS developers met in Blacksburg, VA to discuss the current progress and solve pressing issues. Technical
+work during the meeting focused on task runtime issues, performance tuning, C++11 transition, and documentation.
 
-;11/13/2014 - 11/14/2014 &mdash; MADNESS developers meeting at Argonne National Laboratory
-:The MADNESS developers are meeting to discuss the current state of the code and plan the upcoming releases v0.10 and v0.11.
+* __ Nov 13-14, 2014: MADNESS developers meeting at Argonne National Laboratory __
+The MADNESS developers are meeting to discuss the current state of the code and plan the upcoming releases v0.10 and v0.11.
 
-;8/7/2014 - 8/8/2014 &mdash; MADNESS developers meeting at Stony Brook University
-:The MADNESS developers are meeting to discuss the current state of the code and plan releases v0.10.
+* __ Aug 7-8, 2014: MADNESS developers meeting at Stony Brook University __
+The MADNESS developers are meeting to discuss the current state of the code and plan releases v0.10.
 
-;5/23/2014 &mdash; MADNESS has new maintainers!
-:The new maintainers (though not new to MADNESS) are:
-:* Justus Calvin &mdash; world
-:* Edward Valeev &mdash; tensor
-:* Scott Thornton &mdash; mra and chem
-:* Florian Bischoff &mdash; mra and chem
-
-;5/23/2014 &mdash; MADNESS is moving to GitHub
-:The MADNESS group has decided to join the wonderful community of software developers on GitHub. The final transition will take place on 5/30/2014.
-
-;5/23/2014 &mdash; MADNESS Hack-a-thon
-:At the MADNESS hack-a-thon we discussed various code related issues, contemplated the move to GitHub, and choose new maintainers.
+Older items are in [[news archive]].
 
 = Building MADNESS =
 
