@@ -6,7 +6,7 @@
 
 * '''Aug 7-8, 2014: MADNESS developers meeting at Stony Brook University''' The MADNESS developers are meeting to discuss the current state of the code and plan releases v0.10.
 
-Older items are in [[news archive]].
+Older items are in [[News archive]].
 
 = Building MADNESS =
 
