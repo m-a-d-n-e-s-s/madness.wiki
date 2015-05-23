@@ -4,6 +4,8 @@ MADNESS has several runtime environment variables that affect the behavior of th
 
 = Environment Variables =
 
+The environment variables are classified according to which layer of MADNESS they control, the runtime, multirsolution numerical representation, or the end-user applications. An end-user application like ''moldft'' will be affected by all three classes of environment variables, whereas applications that only use MADNESS runtime will be affected by the first class only.
+
 == MADNESS runtime ==
 
 === MAD_NUM_THREADS ===
