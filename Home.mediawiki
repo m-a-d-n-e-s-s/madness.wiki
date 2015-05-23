@@ -44,6 +44,7 @@ Older items are in [[News archive]].
 
 * [[MADNESS environment variables]]
 * [[Cray XT Info]]
+* [[MADNESS performance tuning]]
 
 = Developing MADNESS =
 
