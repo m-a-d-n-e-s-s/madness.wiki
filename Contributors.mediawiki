@@ -27,7 +27,7 @@ fixing problems, etc., are all important.
 * Junchen Pei (UT-ORNL)
 * Samyam Rajbhandari (OSU)
 * Laura Ratcliff (ANL)
-* Matt Reuter (NWU)
+* Matt Reuter (SBU)
 * Adam Richie-Halford (UW)
 * Nichols A. Romero (ANL)
 * Hideo Sekino (Toyohashi University of Technology)
