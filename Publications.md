@@ -1,9 +1,17 @@
+###2015
+~J. S. Kottmann, S. Ho ̈fener, and F. A. Bischoff, Numerically accurate linear response-properties in the configuration-interaction singles (CIS) approximation. [Phys. Chem. Chem. Phys. tbd, 1 (2015).] (http://pubs.rsc.org/en/Content/ArticleLanding/2015/CP/C5CP00345H)
+
+###2014
+~F. A. Bischoff, Regularizing the molecular potential in electronic structure calculations. I. SCF methods. [J. Chem. Phys. 141, 184105 (2014)] (http://scitation.aip.org/content/aip/journal/jcp/141/18/10.1063/1.4901021)
+
+~F. A. Bischoff, Regularizing the molecular potential in electronic structure calculations. II. Many- body methods. [J. Chem. Phys. 141, 184106 (2014)] (http://scitation.aip.org/content/aip/journal/jcp/141/18/10.1063/1.4901022)
+
 ###2013
 -J. Fosso-Tande, R. J. Harrison. "Implicit Solvation Models in a Multiresolution Multiwavelet Basis". [Chem. Phys. **561-562**, pp. 179-184](http://www.sciencedirect.com/science/article/pii/S000926141300170X).
 
-###2012
 ~F. A. Bischoff and E. F. Valeev, Computing molecular correlation energies with guaranteed precision. [J. Chem. Phys. 139, 114106 (2013)] (http://link.aip.org/link/JCPSA6/v139/i11/p114106/s1&Agg=doi)
 
+###2012
 ~F. A. Bischoff, R. J. Harrison, and E. F. Valeev, Computing many-body wave functions with guaranteed precision. First-order Møller-Plesset wave function for the ground state of helium atom. [J. Chem. Phys. 137, 104103 (2012).] (http://link.aip.org/link/JCPSA6/v137/i10/p104103/s1&Agg=doi).
 
 -G. Beylkin, G. Fann, R. J. Harrison, C. Kurcz, L. Monzon. "Multiresolution Representation of Operators with Boundary Conditions on Simple Domains". [Appl. Comput. Harmon. Anal. **33**, pp. 109-139](http://www.sciencedirect.com/science/article/pii/S1063520311001072).
