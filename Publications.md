@@ -2,6 +2,10 @@
 -J. Fosso-Tande, R. J. Harrison. "Implicit Solvation Models in a Multiresolution Multiwavelet Basis". [Chem. Phys. **561-562**, pp. 179-184](http://www.sciencedirect.com/science/article/pii/S000926141300170X).
 
 ###2012
+~F. A. Bischoff and E. F. Valeev, Computing molecular correlation energies with guaranteed precision. [J. Chem. Phys. 139, 114106 (2013)] (http://link.aip.org/link/JCPSA6/v139/i11/p114106/s1&Agg=doi)
+
+~F. A. Bischoff, R. J. Harrison, and E. F. Valeev, Computing many-body wave functions with guaranteed precision. First-order Møller-Plesset wave function for the ground state of helium atom. [J. Chem. Phys. 137, 104103 (2012).] (http://link.aip.org/link/JCPSA6/v137/i10/p104103/s1&Agg=doi).
+
 -G. Beylkin, G. Fann, R. J. Harrison, C. Kurcz, L. Monzon. "Multiresolution Representation of Operators with Boundary Conditions on Simple Domains". [Appl. Comput. Harmon. Anal. **33**, pp. 109-139](http://www.sciencedirect.com/science/article/pii/S1063520311001072).
 
 -M. G. Reuter, M. A. Ratner, T. Seideman. "Laser Alignment as a Route to Ultrafast Control of Electron Transport through Junctions". [Phys. Rev. A **86**, no. 013426](http://journals.aps.org/pra/abstract/10.1103/PhysRevA.86.013426).
