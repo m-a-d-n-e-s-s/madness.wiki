@@ -1,5 +1,5 @@
 ###2015
-~J. S. Kottmann, S. Höfener, and F. A. Bischoff, Numerically accurate linear response-properties in the configuration-interaction singles (CIS) approximation. [Phys. Chem. Chem. Phys. tbd, 1 (2015).] (http://pubs.rsc.org/en/Content/ArticleLanding/2015/CP/C5CP00345H)
+~J. S. Kottmann, S. Höfener, and F. A. Bischoff, Numerically accurate linear response-properties in the configuration-interaction singles (CIS) approximation. [Phys. Chem. Chem. Phys., doi:10.1039/c5cp00345h, (2015)] (http://pubs.rsc.org/en/Content/ArticleLanding/2015/CP/C5CP00345H)
 
 ###2014
 ~F. A. Bischoff, Regularizing the molecular potential in electronic structure calculations. I. SCF methods. [J. Chem. Phys. 141, 184105 (2014)] (http://scitation.aip.org/content/aip/journal/jcp/141/18/10.1063/1.4901021)
