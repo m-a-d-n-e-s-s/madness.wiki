@@ -41,3 +41,4 @@ fixing problems, etc., are all important.
 * Nicholas Vence (formerly UT)
 * Rick Weber (UT)
 * Takeshi Yanai (IMS, Japan)
+* Yukina Yokoi (Toyohashi University of Technology)
