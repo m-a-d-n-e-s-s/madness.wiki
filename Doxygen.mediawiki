@@ -1,6 +1,6 @@
 = Introduction =
 
-[http://www.doxygen.org Doxygen] is the code documentation tool used by this project.  It can do amazing things that we are not yet taking advantage of, and in particular can generate very nice manuals.  In particular, we'd like our documentation to look like [http://stlab.adobe.com/group__move__related.html this] that was produced by [http://subversion.dword.org/repos/dv/v2/ion2/extern/adobe_source_libraries/adobe/move.hpp this] code documented by doxygen.  You can see it is not that hard, but of course there is
+[http://www.stack.nl/~dimitri/doxygen/ Doxygen] is the code documentation tool used by this project.  It can do amazing things that we are not yet taking advantage of, and in particular can generate very nice manuals.  It is not that hard, but of course there is
 * a little learning barrier, and
 * the need for a few style conventions.
 
