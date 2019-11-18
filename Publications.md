@@ -9,6 +9,10 @@ J. S. Kottmann, F. A. Bischoff, “Coupled-Cluster in Real Space II: CC2 Excited
 J. S. Kottmann, F. A. Bischoff, “Coupled-Cluster in Real Space I: CC2 Ground State Energies Using Multiresolution Analysis,” J. Chem. Theory Comput., 13, 5945 (2017).
 (https://doi.org/10.1021/acs.jctc.7b00695)
 
+### 2016
+R. J. Harrison, G. Beylkin, F. A. Bischoff, J. A. Calvin, G. I. Fann, J. Fosso-Tande, D. Galindo, J. R. Hammond, R. Hartman-Baker, J. C. Hill, J. Jia, J. S. Kottmann, M.-J. Yvonne Ou, J. Pei, L. E. Ratcliff, M. G. Reuter, A. C. Richie-Halford, N. A. Romero, H. Sekino, W. A. Shelton, B. E. Sundahl, W. S. Thornton, E. F. Valeev, Á. Vázquez-Mayagoitia, N. Vence, T. Yanai, and Y. Yokoi, “MADNESS: A Multiresolution, Adaptive Numerical Environment for Scientific Simulation,” Siam J. Sci. Comput., 38, S123 (2016).
+(https://doi.org/10.1137/15M1026171)
+
 ### 2015
 J. S. Kottmann, S. Höfener, and F. A. Bischoff, "Numerically accurate linear response-properties in the configuration-interaction singles (CIS) approximation." [Phys. Chem. Chem. Phys., doi:10.1039/c5cp00345h, (2015)] (http://pubs.rsc.org/en/Content/ArticleLanding/2015/CP/C5CP00345H)
 
