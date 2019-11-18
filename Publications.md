@@ -1,12 +1,15 @@
 ### 2019
-J. Anderson, R. J. Harrison, H. Sekino, B. Sundahl, G. Beylkin, G. I. Fann, S. R. Jensen, I. Sagert, "On derivatives of smooth functions represented in multiwavelet bases" [J. Comp. Phys. X, (2019)]
+J. Anderson, R. J. Harrison, H. Sekino, B. Sundahl, G. Beylkin, G. I. Fann, S. R. Jensen, I. Sagert,  <br>
+"On derivatives of smooth functions represented in multiwavelet bases" [J. Comp. Phys. X, (2019)] <br>
 (https://doi.org/10.1016/j.jcpx.2019.100033)
 
 ### 2017
-J. S. Kottmann, F. A. Bischoff, “Coupled-Cluster in Real Space II: CC2 Excited States Using Multiresolution Analysis,” J. Chem. Theory Comput., 13, 5956 (2017). <br>
+J. S. Kottmann, F. A. Bischoff,  <br>
+“Coupled-Cluster in Real Space II: CC2 Excited States Using Multiresolution Analysis,” J. Chem. Theory Comput., 13, 5956 (2017). <br>
 (https://doi.org/10.1021/acs.jctc.7b00694)
 
-J. S. Kottmann, F. A. Bischoff, “Coupled-Cluster in Real Space I: CC2 Ground State Energies Using Multiresolution Analysis,” J. Chem. Theory Comput., 13, 5945 (2017).
+J. S. Kottmann, F. A. Bischoff, <br> 
+“Coupled-Cluster in Real Space I: CC2 Ground State Energies Using Multiresolution Analysis,” J. Chem. Theory Comput., 13, 5945 (2017). <br>
 (https://doi.org/10.1021/acs.jctc.7b00695)
 
 ### 2016
