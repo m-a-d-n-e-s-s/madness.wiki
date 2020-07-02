@@ -1,11 +1,17 @@
 ### 2020
-J. S. Kottmann, F. A. Bischoff, E. F. Valeev, "Direct determination of optimal pair-natural orbitals in a real-space representation: The second-order Moller–Plesset energy." The Journal of Chemical Physics 152.7 (2020) <br> 
+J. S. Kottmann, F. A. Bischoff, E. F. Valeev. "Direct determination of optimal pair-natural orbitals in a real-space representation: The second-order Moller–Plesset energy." The Journal of Chemical Physics 152.7 (2020) <br> 
 (https://doi.org/10.1063/1.5141880)
+
+F. A. Bischoff. "Structure of the H 3 molecule in a strong homogeneous magnetic field as computed by the Hartree-Fock method using multiresolution analysis." Physical Review A 101.5 (2020): 053413. <br>
+(https://doi.org/10.1103/PhysRevA.101.053413)
 
 ### 2019
 J. Anderson, R. J. Harrison, H. Sekino, B. Sundahl, G. Beylkin, G. I. Fann, S. R. Jensen, I. Sagert,
 "On derivatives of smooth functions represented in multiwavelet bases" J. Comp. Phys. X, (2019) <br>
 (https://doi.org/10.1016/j.jcpx.2019.100033)
+
+F. A. Bischoff, "Computing accurate molecular properties in real space using multiresolution analysis" <br>
+(https://doi.org/10.1016/bs.aiq.2019.04.003)
 
 ### 2017
 J. S. Kottmann, F. A. Bischoff,
