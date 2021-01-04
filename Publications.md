@@ -1,6 +1,6 @@
 ### 2020
 J. S. Kottmann, P. Schleich, T. Tamayo-Mendoza, A. Aspuru-Guzik. "Reducing Qubit Requirements while Maintaining Numerical Precision for the Variational Quantum Eigensolver: A Basis-Set-Free Approach". J. Phys. Chem. Lett. 2021, 12  <br>
-journal: (https://doi.org/10.1021/acs.jpclett.0c03410) <br>
+(https://doi.org/10.1021/acs.jpclett.0c03410) <br>
 arxiv: (https://arxiv.org/abs/2008.02819) <br>
 
 J. S. Kottmann, F. A. Bischoff, E. F. Valeev. "Direct determination of optimal pair-natural orbitals in a real-space representation: The second-order Moller–Plesset energy". The Journal of Chemical Physics 152.7 (2020) <br> 
